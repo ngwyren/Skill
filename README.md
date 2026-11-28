@@ -4,14 +4,50 @@ Personal Claude Code skills, synced between machines.
 
 Skills from [affaan-m/ECC](https://github.com/affaan-m/ECC) and [arjun988/blender-skills](https://github.com/arjun988/blender-skills).
 
-## Install on another machine
+## Set up on another machine
+
+Two steps, once per machine. After that the skills update themselves every time a Claude session starts.
+
+**1. Clone the repo as the personal skills folder**
 
 ```bash
 git clone https://github.com/ngwyren/Skill.git ~/.claude/skills
 ```
 
-If `~/.claude/skills` already exists, move it aside first. To update later:
+If `~/.claude/skills` already exists, move it aside first.
+
+**2. Add the auto-update hook**
+
+Merge this into `~/.claude/settings.json` (keep whatever is already there):
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "GIT_TERMINAL_PROMPT=0 git -C \"$HOME/.claude/skills\" pull --ff-only -q 2>/dev/null || true",
+            "timeout": 30,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The command is written for macOS, Linux, and Windows with Git Bash. On Windows without Git Bash, hooks run in PowerShell, so use `git -C "$HOME\.claude\skills" pull --ff-only -q` instead.
+
+## How syncing works
+
+- Each machine pulls from this repo when a session starts, so new skills show up in the next session.
+- To publish a change, commit and push from the machine where it was made:
 
 ```bash
-git -C ~/.claude/skills pull
+git -C ~/.claude/skills add -A && git -C ~/.claude/skills commit -m "Update skills" && git -C ~/.claude/skills push
 ```
+
+- The pull is fast-forward only. If two machines changed the same files before syncing, it stops without merging and the conflict has to be resolved by hand.
