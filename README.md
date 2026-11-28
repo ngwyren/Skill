@@ -2,9 +2,7 @@
 
 Personal Claude Code skills, synced between machines.
 
-Currently contains the skills from [affaan-m/ECC](https://github.com/affaan-m/ECC)
-(MIT, see `LICENSE-ECC`; exact version in `.ecc-source`), minus `security-review`
-and `deep-research`, which clash with built-in Claude skills.
+Skills from [affaan-m/ECC](https://github.com/affaan-m/ECC).
 
 ## Install on another machine
 
