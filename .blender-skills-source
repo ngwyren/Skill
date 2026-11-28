@@ -1,0 +1,4 @@
+source: https://github.com/arjun988/blender-skills
+commit: 904f095d8f36a6e72adaebb08d07f884a074743d
+installed: 2026-11-28
+scope: .claude/skills only (94 skills + shared references/); MCP config not installed

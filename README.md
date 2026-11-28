@@ -2,7 +2,7 @@
 
 Personal Claude Code skills, synced between machines.
 
-Skills from [affaan-m/ECC](https://github.com/affaan-m/ECC).
+Skills from [affaan-m/ECC](https://github.com/affaan-m/ECC) and [arjun988/blender-skills](https://github.com/arjun988/blender-skills).
 
 ## Install on another machine
 
