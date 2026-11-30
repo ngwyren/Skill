@@ -1,0 +1,5 @@
+source: https://github.com/JuliusBrussee/caveman
+commit: e74a11ccdb38b98d15c9f9545787c907dd15f0ab
+installed: 2026-11-27
+scope: 13 skills (caveman, ultracave, megacave, caveman-help, caveman-commit, caveman-review, caveman-explore, investigate-first, surgical-patch, safe-refactor, lean-build, migration, verify-and-stop); SKILL.md and README.md only, unmodified; Caveman Cloud skills, caveman-compress, caveman-stats, cavecrew not installed
+license: Apache-2.0 (LICENSE-caveman, NOTICE-caveman; LICENSE-MIT-caveman for pre-3.0 MIT contributions)

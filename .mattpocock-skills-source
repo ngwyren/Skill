@@ -1,0 +1,6 @@
+source: https://github.com/mattpocock/skills
+commit: 6f7f7831a625f040a8e06a0e7954826b87ce775a
+installed: 2026-11-27
+scope: 27 skills from skills/engineering and skills/productivity; agents/ folders not copied; in-progress, misc, deprecated not installed
+changes: code-review renamed to mp-code-review (folder and name field) to avoid a clash with the built-in /code-review
+license: MIT (LICENSE-mattpocock-skills)

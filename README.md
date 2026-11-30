@@ -1,8 +1,8 @@
-# Skill
+# Skills
 
 Personal Claude Code skills, synced between machines.
 
-Skills from [affaan-m/ECC](https://github.com/affaan-m/ECC) and [arjun988/blender-skills](https://github.com/arjun988/blender-skills).
+Skills from [affaan-m/ECC](https://github.com/affaan-m/ECC), [arjun988/blender-skills](https://github.com/arjun988/blender-skills), [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman), and [mattpocock/skills](https://github.com/mattpocock/skills). Each source has a `.<name>-source` note and its license file at the repo root.
 
 ## Set up on another machine
 
@@ -11,7 +11,7 @@ Two steps, once per machine. After that the skills update themselves every time 
 **1. Clone the repo as the personal skills folder**
 
 ```bash
-git clone https://github.com/ngwyren/Skill.git ~/.claude/skills
+git clone https://github.com/ngwyren/Skills.git ~/.claude/skills
 ```
 
 If `~/.claude/skills` already exists, move it aside first.
