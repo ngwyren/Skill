@@ -2,7 +2,7 @@
 
 Personal Claude Code skills, synced between machines.
 
-Skills from [affaan-m/ECC](https://github.com/affaan-m/ECC), [arjun988/blender-skills](https://github.com/arjun988/blender-skills), [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman), and [mattpocock/skills](https://github.com/mattpocock/skills). Each source has a `.<name>-source` note and its license file at the repo root.
+Skills from [affaan-m/ECC](https://github.com/affaan-m/ECC), [arjun988/blender-skills](https://github.com/arjun988/blender-skills), [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman), [mattpocock/skills](https://github.com/mattpocock/skills), and [motiondivision/ai-kit](https://github.com/motiondivision/ai-kit) (the `motion` skill needs the Motion MCP server, see `.motion-ai-kit-source`). Each source has a `.<name>-source` note, and its license file at the repo root when the source ships one.
 
 ## Set up on another machine
 

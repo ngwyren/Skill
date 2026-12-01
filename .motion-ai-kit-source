@@ -1,0 +1,8 @@
+source: https://github.com/motiondivision/ai-kit
+commit: 293de53a125d2f1626a5a315fe33d99b0b5349a6
+installed: 2026-12-01
+scope: 1 skill (motion), copied unmodified from plugins/motion/skills/motion/SKILL.md
+license: MIT, as declared in the repo README and packages/motion-ai/package.json (the repo ships no LICENSE file)
+needs: the Motion MCP server, which is not part of this repo. Add it per machine:
+  claude mcp add --transport http motion https://mcp.motion.dev
+  or in ~/.claude.json: "mcpServers": { "motion": { "type": "http", "url": "https://mcp.motion.dev" } }
