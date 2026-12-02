@@ -16,7 +16,7 @@ Turn one rendered video into three native short-form posts, without the same cap
 
 ## When to Activate
 
-- a video was just produced with `remotion-video-creation`, `manim-video`, `video-editing`, `videodb`, or by hand, and the user wants it published
+- a video was just produced with `remotion-best-practices`, `manim-video`, `video-editing`, `videodb`, or by hand, and the user wants it published
 - the user says "post this as a Short", "put this on TikTok and Reels", "upload this everywhere", or "schedule this video"
 - a launch or demo clip needs platform-specific titles and captions
 
@@ -129,7 +129,7 @@ Before reporting done:
 
 ## Related Skills
 
-- `video-editing`, `remotion-video-creation`, `manim-video`, `videodb` to produce or fix the video
+- `video-editing`, `remotion-best-practices`, `manim-video`, `videodb` to produce or fix the video
 - `brand-voice` and `content-engine` for the voice of the captions
 - `crosspost` for text posts on X, LinkedIn, Threads, and Bluesky
 - `social-publisher` for publishing through a SocialClaw workspace

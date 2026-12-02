@@ -7,7 +7,7 @@ metadata:
 
 # Continuous Agent Loop
 
-This is the v1.8+ canonical loop skill name. It supersedes `autonomous-loops` while keeping compatibility for one release.
+This is the v1.8+ canonical loop skill name. It replaces the retired `autonomous-loops` skill.
 
 ## Loop Selection Flow
 
