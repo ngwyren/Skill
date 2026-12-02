@@ -1,0 +1,6 @@
+source: https://github.com/anthropics/skills
+commit: 6e83444ffacecd38b93d1be8381967de84a427f6
+installed: 2026-12-02
+scope: 8 skills (canvas-design, algorithmic-art, frontend-design, theme-factory, mcp-builder, webapp-testing, web-artifacts-builder, doc-coauthoring), unmodified
+skipped: docx, pdf, pptx, xlsx, skill-creator, claude-api (built into Claude), brand-guidelines, internal-comms, slack-gif-creator, academy-guide, discernment-nudge
+license: Apache-2.0, LICENSE.txt inside each skill folder; canvas-design fonts under SIL OFL (license files next to each font)

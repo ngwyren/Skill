@@ -1,0 +1,6 @@
+source: https://github.com/remotion-dev/skills (mirror of remotion-dev/remotion packages/skills)
+commit: 10b5cd071dbddba63e0cf14f651a0dea529eae53
+version: 4.0.548
+installed: 2026-12-01
+scope: all 14 skills (remotion-*), unmodified
+license: Remotion License (LICENSE-remotion), copied from remotion-dev/remotion. Free for individuals, non-profits and companies with up to 3 employees; larger companies need a company license.
