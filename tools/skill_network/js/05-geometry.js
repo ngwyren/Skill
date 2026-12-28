@@ -16,24 +16,36 @@
       GR[k] = ds[Math.floor((ds.length - 1) * .9)];
     }
   }
-  function bestYaw() { // the first view: the turn at which the group names sit clearest of the other clusters and names
+  function bestYaw() { // the first view: the turn at which the group names sit clearest of each other and of the other clusters
     const ks = []; for (let k = 0; k < GN; k++) if (gSize[k]) ks.push(k);
     const D = fitD, c2 = Math.cos(PITCH0), s2 = Math.sin(PITCH0), n = GN;
-    const px = new Float64Array(n), py = new Float64Array(n), pr = new Float64Array(n), ly = new Float64Array(n);
+    const hw = new Float64Array(n), sx = new Float64Array(n), sy = new Float64Array(n), sr = new Float64Array(n), lx = new Float64Array(n), ly = new Float64Array(n);
+    for (const k of ks) { // half the width of the name as drawLabels() draws it, in pixels
+      const t1 = glabel(k).toUpperCase();
+      ctx.font = `600 10.5px ${FONT}`; const w1 = ctx.measureText(t1).width + 1.6 * t1.length;
+      ctx.font = `500 10px ${FONT}`; const w2 = ctx.measureText(plural(gSize[k])).width;
+      hw[k] = Math.max(w1, w2) / 2 + 3;
+    }
     let best = YAW0, bestS = Infinity;
     for (let t = 0; t < 72; t++) {
       const yaw = YAW0 + t * TAU / 72, c1 = Math.cos(yaw), s1 = Math.sin(yaw);
-      for (const k of ks) { // as proj() sees it from the start distance, per unit of focal length
-        const x = GC[k * 3], y = GC[k * 3 + 1], z = GC[k * 3 + 2], z1 = c1 * z - s1 * x, dep = Math.max(NEAR, D - (c2 * z1 + s2 * y));
-        px[k] = (c1 * x + s1 * z) / dep; py[k] = (c2 * y - s2 * z1) / dep; pr[k] = GR[k] / dep;
-        ly[k] = py[k] + pr[k] * .9 + .02; // the name sits just above its cluster, as drawLabels() puts it
+      for (const k of ks) { // where proj() puts the cluster and its name from the start distance, in pixels
+        const x = GC[k * 3], y = GC[k * 3 + 1], z = GC[k * 3 + 2], z1 = c1 * z - s1 * x, dep = Math.max(NEAR, D - (c2 * z1 + s2 * y)), f = FL / dep;
+        sx[k] = CX0 + (c1 * x + s1 * z) * f; sy[k] = CY0 - (c2 * y - s2 * z1) * f; sr[k] = GR[k] * f;
+        lx[k] = sx[k]; ly[k] = sy[k] - sr[k] * .9 - 18;
       }
       let sc = Math.min(t, 72 - t) * 1e-3; // on a tie, the turn nearest the usual one
-      for (const a of ks) for (const b of ks) {
-        if (a === b) continue;
-        const d = Math.hypot(px[a] - px[b], ly[a] - py[b]), r = pr[b] + .025; // a's name over b's cluster
-        if (d < r) sc += (r - d) / r;
-        if (a < b && Math.abs(px[a] - px[b]) < .09 && Math.abs(ly[a] - ly[b]) < .04) sc += 1; // two names on each other
+      for (const a of ks) {
+        if (lx[a] - hw[a] < stage.l || lx[a] + hw[a] > stage.r || ly[a] - 15 < stage.t) sc += 1; // a name cut off at the edge
+        for (const b of ks) {
+          if (a === b) continue;
+          const d = Math.hypot(lx[a] - sx[b], ly[a] - sy[b]), r = sr[b] + 12; // a's name over b's cluster
+          if (d < r) sc += (r - d) / r;
+          if (a < b) { // two names on each other: the worst of all
+            const ox = hw[a] + hw[b] + 6 - Math.abs(lx[a] - lx[b]), oy = 35 - Math.abs(ly[a] - ly[b]);
+            if (ox > 0 && oy > 0) sc += 3 + Math.min(ox, oy) / 10;
+          }
+        }
       }
       if (sc < bestS) { bestS = sc; best = yaw; }
     }
