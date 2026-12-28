@@ -78,8 +78,8 @@
     const right = e.pointerType === 'mouse' && e.button === 2;
     // a press alone stops nothing: the turn and any flight go on until the pointer actually moves
     drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), moved: false, right, pan: right || (!e.ctrlKey && (e.shiftKey !== slides(e))), zoom: !right && e.ctrlKey, shift: e.shiftKey,
-      still: NAV === 'mouse' && e.pointerType === 'mouse' && e.button === 0, mid: e.pointerType === 'mouse' && e.button === 1 };
-    // with a mouse, as in Blender: the middle button turns, with Shift it slides, with Ctrl it zooms; the left button only clicks.
+      mid: e.pointerType === 'mouse' && e.button === 1 };
+    // with a mouse the left button or, as in Blender, the middle one turns, with Shift it slides, with Ctrl it zooms; a left press let go unmoved is a click.
     // The right button held and dragged slides it too, with a mouse or a touchpad.
     // With a touchpad a press and drag slides it (with Shift it turns): on a Mac set to drag with three fingers, a
     // three-finger drag arrives as just such a press and drag, so three fingers move the network and two turn it.
@@ -98,7 +98,6 @@
       return;
     }
     if (!drag) { hover(e.clientX, e.clientY); return; }
-    if (drag.still) return; // a left-button press is a click, however the mouse moves
     const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
     if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4) { // the hand takes over
       drag.moved = true; cv.classList.add('drag'); hideTip();
