@@ -97,7 +97,7 @@ GROUPS = [
      'test web app, web artifacts và đồng soạn tài liệu.'),
     ('Tự viết', 'tu-viet', '9887EF', '', 'tự viết cho repo này',
      'Skill viết riêng cho repo này về chi tiết giao diện: bo góc lồng nhau, tab cuộn, folder tabs, app shell, '
-     'nút bo tròn. Dựa trên các bài thiết kế công khai của Ariakit.'),
+     'nút bo tròn. Dựa trên các bài thiết kế công khai của Ariakit. Kèm motion-curves về đường cong chuyển động.'),
     ('Motion', 'motion', 'EB6263', 'https://github.com/motiondivision/ai-kit', 'motiondivision/ai-kit',
      'Hoạt ảnh web với thư viện Motion. Cần thêm Motion MCP server trên mỗi máy.'),
     ('Archify', 'archify', 'B8834A', 'https://github.com/tt-a1i/archify', 'tt-a1i/archify',
@@ -147,6 +147,8 @@ def group_of(name, commit):
         return 'UI UX Pro Max'
     if name == 'blender-anything':  # from another repo than the rest of the group, but the same subject
         return 'Blender'
+    if name == 'motion-curves':  # written for this repo, by name for the same reason
+        return 'Tự viết'
     c = commit or ''
     if c.startswith('5903c7f'):
         return 'ECC'
