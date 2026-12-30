@@ -36,8 +36,22 @@
     ctx.drawImage(s.b || s.c, (center ? x - s.tw / 2 : x) - 4, y - s.h / 2, s.w, s.h);
     return s.tw;
   }
-  const textW = (text, font, ls = 0) => sprite(text, font, MONO, ls).tw;
+  const WIDE = new Map(); // text widths, measured once each; making an image only to measure it cost far more
+  function textW(text, font, ls = 0) {
+    const key = font + '|' + ls + '|' + text;
+    let w = WIDE.get(key);
+    if (w === undefined) {
+      ctx.font = font; if (HAS_LS) ctx.letterSpacing = ls + 'px';
+      w = ctx.measureText(text).width - (HAS_LS ? ls : 0);
+      if (HAS_LS) ctx.letterSpacing = '0px';
+      if (WIDE.size > 3000) WIDE.clear();
+      WIDE.set(key, w);
+    }
+    return w;
+  }
   const GA = new Float32Array(GN), NA = new Float32Array(N), WANT = new Uint8Array(N); // how strongly each group name and neuron name shows, eased
+  const TA = new Float32Array(N), TON = new Uint8Array(N); // the same for the names of skills in use, and which of them have room
+  const CROWD = 24, CROWD_MAX = 60; // past CROWD names at once they stay by their own dots, and only those with room show
   let labelsMoving = false;
   const GLB = []; // where each group name sits on screen, for clicking it: [group, x0, y0, x1, y1]
   function drawLabels() {
@@ -56,34 +70,53 @@
     for (const i of runBy.keys()) named.add(i);
     for (const i of keptBy.keys()) named.add(i); // kept in a session's context from earlier: named plainly
     for (const b of births) if (GROW[b.i] > .5 && FRESH[b.i] > .02) named.add(b.i); // a new skill, named while it is born
-    const WHO = `500 11px ${FONT}`;
+    const WHO = `500 11px ${FONT}`, crowd = named.size > CROWD;
     for (const i of named) {
       if (i === sel || !PS[i] || PV[i] < .3 || PX[i] < -50 || PX[i] > W + 50 || PY[i] < -20 || PY[i] > H + 20) continue;
       const busy = ACT[i] > .5, born = !busy && FRESH[i] > .02, run = busy || born;
       const font = `${run ? 600 : 500} ${run ? 12 : 11}px ${FONT}`;
-      const nw = textW(nm(i), font), who = busy && runBy.has(i) ? runBy.get(i).join(', ') : born ? 'new' : '';
+      const nw = textW(nm(i), font), who = crowd ? '' : busy && runBy.has(i) ? runBy.get(i).join(', ') : born ? 'new' : '';
       const ww = who ? textW(who, WHO) + 8 : 0;
       tags.push({ i, x: PX[i] + 11, y: PY[i], w: nw + ww, nw, font, run, who, a: born ? FRESH[i] : 1 });
     }
-    tags.sort((p, q) => (q.run - p.run) || p.y - q.y); // in use first, then top to bottom
-    for (const t of tags) { // a name that would sit on another one moves down below it
-      for (let n = 0; n < 4; n++) {
-        const o = boxes.find(o => t.x - 2 < o[2] && t.x + t.w + 2 > o[0] && t.y - 8 < o[3] && t.y + 8 > o[1]);
-        if (!o) break;
-        t.y = o[3] + 9;
-      }
-      boxes.push([t.x - 2, t.y - 8, t.x + t.w + 2, t.y + 8]);
-    }
-    GLB.length = 0;
-    const G1 = `600 10.5px ${FONT}`, G2 = `500 10px ${FONT}`;
-    for (let k = 0; k < GN; k++) { // group names, just above their cluster; a click on one shows just that group
+    const G1 = `600 10.5px ${FONT}`, G2 = `500 10px ${FONT}`, grps = [];
+    for (let k = 0; k < GN; k++) { // where the group names go, just above their cluster
       if (!gSize[k] || !proj(GC[k * 3], GC[k * 3 + 1], GC[k * 3 + 2], P4)) { GA[k] = 0; continue; }
       const lx = P4[0], ly = P4[1] - GR[k] * P4[2] * .9 - 18;
       if (lx < -220 || lx > W + 220 || ly < -40 || ly > H + 40) { GA[k] = 0; continue; }
-      const t1 = glabel(k).toUpperCase(), t2 = plural(gSize[k]);
-      const w = Math.max(textW(t1, G1, 1.6), textW(t2, G2)), box = [lx - w / 2 - 3, ly - 15, lx + w / 2 + 3, ly + 14];
+      const t1 = glabel(k).toUpperCase(), t2 = plural(gSize[k]), w = Math.max(textW(t1, G1, 1.6), textW(t2, G2));
+      grps.push({ k, lx, ly, t1, t2, f: P4[3], box: [lx - w / 2 - 3, ly - 15, lx + w / 2 + 3, ly + 14] });
+    }
+    // no two names in use are ever drawn over each other: one that finds no room fades out, and hovering its dot still names it
+    const spot = t => [t.x - 2, t.y - 8, t.x + t.w + 2, t.y + 8];
+    if (crowd) { // the names already up keep their place, then those in use, then the nearest; the group names go first
+      tags.sort((p, q) => TON[q.i] - TON[p.i] || q.run - p.run || PS[q.i] - PS[p.i]);
+      const taken = grps.map(g => g.box);
+      for (const t of tags) {
+        const b = spot(t);
+        t.fits = boxes.length < CROWD_MAX && !hits(b, taken);
+        if (t.fits) { taken.push(b); boxes.push(b); }
+      }
+    } else {
+      tags.sort((p, q) => (q.run - p.run) || p.y - q.y); // in use first, then top to bottom
+      for (const t of tags) { // a name that would sit on another one moves down below it
+        let o;
+        for (let n = 0; n < 6; n++) {
+          const b = spot(t);
+          o = boxes.find(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+          if (!o) break;
+          t.y = o[3] + 9;
+        }
+        t.fits = !o || !hits(spot(t), boxes);
+        if (t.fits) boxes.push(spot(t));
+      }
+    }
+    TON.fill(0);
+    for (const t of tags) if (t.fits) TON[t.i] = 1;
+    GLB.length = 0;
+    for (const { k, lx, ly, t1, t2, f, box } of grps) { // the group names; a click on one shows just that group
       const lit = k === hovGroup || k === focusGroup;
-      let a = fade * (.55 + .45 * P4[3]);
+      let a = fade * (.55 + .45 * f);
       if (focusGroup >= 0 && focusGroup !== k) a *= .3;
       if (sel >= 0) a *= .45;
       if (hits(box, boxes)) a *= .35;
@@ -94,10 +127,15 @@
       say(t1, G1, lit ? MONO : GROUP_C, lit ? a : .92 * a, lx, ly - 7, true, 1.6);
       say(t2, G2, COUNT_C, .92 * a, lx, ly + 7, true);
     }
+    const shown = new Set();
     for (const t of tags) {
-      say(nm(t.i), t.font, t.run ? TINT[t.i] : NAME_C, (t.run ? 1 : .92) * t.a, t.x, t.y);
-      if (t.who) say(t.who, WHO, NAME_C, .95 * t.a, t.x + t.nw + 8, t.y);
+      shown.add(t.i);
+      const a = ease(TA, t.i, t.fits ? 1 : 0) * t.a;
+      if (a < .01) continue;
+      say(nm(t.i), t.font, t.run ? TINT[t.i] : NAME_C, (t.run ? 1 : .92) * a, t.x, t.y, false, 0, crowd);
+      if (t.who) say(t.who, WHO, NAME_C, .95 * a, t.x + t.nw + 8, t.y);
     }
+    for (let i = 0; i < N; i++) if (TA[i] && !shown.has(i)) TA[i] = 0;
     const NF = `500 10.5px ${FONT}`, want = WANT;
     want.fill(0);
     if (zoom < .62) { // flown in: name the nearest busy neurons that have room
