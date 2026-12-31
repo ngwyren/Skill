@@ -1106,10 +1106,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def skill(self, name):
         """A skill's SKILL.md as plain text: the page may not open files on the disk itself."""
-        path = os.path.realpath(os.path.join(REPO, name, 'SKILL.md'))
         try:
-            if os.path.normcase(path) != os.path.normcase(os.path.join(REPO, name, 'SKILL.md')):
-                raise OSError('a link that leads elsewhere')
+            # in the folder of its group (Blender/blender-anything) or, while new, at the top; never through a link
+            hits = [os.path.join(REPO, name)] + [os.path.join(REPO, g, name) for g in sorted(os.listdir(REPO))
+                                                  if not g.startswith('.') and os.path.isdir(os.path.join(REPO, g))]
+            want = next((os.path.join(h, 'SKILL.md') for h in hits if os.path.isfile(os.path.join(h, 'SKILL.md'))), None)
+            path = want and os.path.realpath(want)
+            if not want or os.path.normcase(path) != os.path.normcase(want):
+                raise OSError('no such skill, or a link that leads elsewhere')
             with open(path, 'rb') as f:
                 self.reply(200, f.read(), 'text/plain; charset=utf-8')
         except OSError:

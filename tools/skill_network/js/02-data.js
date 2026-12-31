@@ -31,7 +31,8 @@
   const mix =(a, b, t) => a.split(',').map((v, k) => Math.round(+v + (+b.split(',')[k] - v) * t)).join(',');
   // a page served by skill_live.py may not open a file on the disk, so there the server hands the SKILL.md out
   const served = !D.site && /^https?:$/.test(location.protocol);
-  const fileUri = i => (served ? 'skill' : D.repo) + '/' + encodeURIComponent(nm(i)) + '/SKILL.md';
+  const dirOf = i => D.dirs && D.dirs[i] ? D.dirs[i].split('/').map(encodeURIComponent).join('/') + '/' : ''; // its group folder in the repo
+  const fileUri = i => (served ? 'skill/' : D.repo + '/' + dirOf(i)) + encodeURIComponent(nm(i)) + '/SKILL.md';
   function rng(a) {
     return () => {
       a = (a + 0x6D2B79F5) | 0;

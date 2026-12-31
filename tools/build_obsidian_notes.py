@@ -98,23 +98,19 @@ GROUPS = [
     ('Tự viết', 'tu-viet', '9887EF', '', 'tự viết cho repo này',
      'Skill viết riêng cho repo này về chi tiết giao diện: bo góc lồng nhau, tab cuộn, folder tabs, app shell, '
      'nút bo tròn. Dựa trên các bài thiết kế công khai của Ariakit. Kèm motion-curves về đường cong chuyển động.'),
-    ('Motion', 'motion', 'EB6263', 'https://github.com/motiondivision/ai-kit', 'motiondivision/ai-kit',
-     'Hoạt ảnh web với thư viện Motion. Cần thêm Motion MCP server trên mỗi máy.'),
     ('Archify', 'archify', 'B8834A', 'https://github.com/tt-a1i/archify', 'tt-a1i/archify',
      'Vẽ sơ đồ thành một file HTML mở được ở mọi trình duyệt: kiến trúc, quy trình, sequence, luồng dữ liệu, '
      'vòng đời, ERD, class, cây, timeline, waterfall. Kèm archify-pr để giải thích pull request. Cần Node.js 18+.'),
-    ('UI UX Pro Max', 'ui-ux-pro-max', 'A0B83C', 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
-     'nextlevelbuilder/ui-ux-pro-max-skill',
-     'Dữ liệu thiết kế UI/UX tra cứu ngay trên máy: style, bảng màu theo loại sản phẩm, cặp font, hướng dẫn UX, '
-     'biểu đồ và quy tắc cho từng stack, kèm script Python ghép thành cả một design system. Cần Python 3.'),
     ('Marketing', 'marketing', 'FF8AD8', 'https://github.com/coreyhaines31/marketingskills',
      'coreyhaines31/marketingskills, blader/humanizer',
      'Bán hàng B2B và marketing của Corey Haines: tìm khách, email chào hàng, tài liệu bán hàng, ưu đãi, báo giá, '
      'đối thủ, hội chợ, tâm lý người mua. Kèm humanizer để viết lại văn bản cho bớt giọng AI.'),
     ('Web Design', 'web-design', '22B8CF', 'https://github.com/greensock/gsap-skills',
-     'greensock/gsap-skills, Leonxlnx/taste-skill, pbakaus/impeccable, dickwu/apple-design-skill, emilkowalski/skills',
+     'greensock/gsap-skills, Leonxlnx/taste-skill, pbakaus/impeccable, dickwu/apple-design-skill, emilkowalski/skills, '
+     'motiondivision/ai-kit, nextlevelbuilder/ui-ux-pro-max-skill',
      'Làm web đẹp và mượt: hiệu ứng GSAP chính hãng, Taste Skill cho trang công ty, luật thiết kế HIG của Apple '
-     'và chuyển động kiểu Apple của Emil Kowalski. Impeccable để soát và đánh bóng giao diện.'),
+     'và chuyển động kiểu Apple của Emil Kowalski. Impeccable để soát và đánh bóng giao diện. Kèm Motion (hoạt ảnh web, '
+     'cần Motion MCP server) và UI UX Pro Max (dữ liệu thiết kế tra cứu trên máy, cần Python 3).'),
     ('HyperFrames', 'hyperframes', 'F0E27A', 'https://github.com/heygen-com/hyperframes', 'heygen-com/hyperframes',
      'Dựng video từ HTML với HyperFrames của HeyGen: chép lại phong cách một video, phụ đề, nhạc và hình, slideshow, '
      'chuyển dự án Remotion sang. Cần Node.js; FFmpeg và Whisper đã cài trên máy.'),
@@ -144,7 +140,7 @@ def git(*args):
 def group_of(name, commit):
     """The group of a skill, from the commit that first added its SKILL.md."""
     if name == 'ui-ux-pro-max':  # by name: it gets its group before it is committed, so it is born into it on the page
-        return 'UI UX Pro Max'
+        return 'Web Design'
     if name in ('blender-anything', 'cinematic-blender-shots'):  # from other repos than the rest of the group, but the same subject
         return 'Blender'
     if name == 'motion-curves':  # written for this repo, by name for the same reason
@@ -157,7 +153,7 @@ def group_of(name, commit):
     if c.startswith('580be5e'):
         return 'Caveman' if name in CAVEMAN else 'Matt Pocock' if name in MATT else None
     if c.startswith('f58f8b6'):
-        return 'Motion'
+        return 'Web Design'
     if c.startswith('c986ab3'):
         return 'Remotion' if name.startswith('remotion') else 'Anthropic' if name in ANTH else None
     if c.startswith(('859dd80', 'e529b38')):
@@ -298,19 +294,30 @@ for line in git('log', '--reverse', '--diff-filter=A', '--name-only', '--format=
     if len(p) == 2 and p[1] == 'SKILL.md':
         first_add.setdefault(p[0], cur)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from link_skills import skill_dirs  # each skill in the folder of its group (Blender/blender-anything), or at the top while new
+
+
+def folder_group(folder):
+    """The group a group folder holds: its name, less ' Skills' where a skill of the same name needs the folder name
+    kept apart (Caveman Skills/caveman: the Mac's disk does not tell Caveman from caveman)."""
+    if not folder:
+        return None
+    g = folder[:-len(' Skills')] if folder.endswith(' Skills') else folder
+    return g if g in G else None
+
+
 skills, warn = [], []
-for d in sorted(os.listdir(R)):
-    f = os.path.join(R, d, 'SKILL.md')
-    if not os.path.isfile(f):
-        continue
+for d, path, folder in skill_dirs(R):
+    f = os.path.join(path, 'SKILL.md')
     fm_name, desc, body = parse(f)
-    g = group_of(d, first_add.get(d))
+    g = folder_group(folder) or group_of(d, first_add.get(d))
     if not g:
         warn.append(f'no group, put in Khác: {d} (commit {(first_add.get(d) or "not committed")[:7]})')
         g = 'Khác'
     if not desc:
         warn.append(f'no description: {d}')
-    skills.append(dict(name=d, fm_name=fm_name, desc=desc, body=body, group=g))
+    skills.append(dict(name=d, fm_name=fm_name, desc=desc, body=body, group=g, rel=os.path.relpath(path, R).replace(os.sep, '/')))
 N = len(skills)
 
 # ---------- relatedness: shared rare words in name + description ----------
@@ -414,7 +421,7 @@ for s in skills:
         lines.append('- **Gần nghĩa:** ' + ' · '.join(f'[[{r}]]' for r in s['related']))
     if s['fm_name'] and s['fm_name'] != s['name']:
         lines.append(f"- **Tên trong SKILL.md:** `{s['fm_name']}`")
-    lines.append(f"- **File gốc:** [{s['name']}/SKILL.md]({REPO_URL}/{s['name']}/SKILL.md)")
+    lines.append(f"- **File gốc:** [{s['rel']}/SKILL.md]({REPO_URL}/{urllib.parse.quote(s['rel'])}/SKILL.md)")
     lines += ['', '## Nội dung SKILL.md', '', clean_body(s['body'])]
     write(os.path.join(OUT, s['group'], s['name'] + '.md'), '\n'.join(lines))
 
@@ -502,6 +509,7 @@ net = {'repo': web_repo() if SITE else REPO_URL,
        'groups': [{'name': n, 'label': PAGE_NAME[n][0] if n in PAGE_NAME else n, 'color': '#' + G[n]['color'].lower(),
                    'source': PAGE_NAME[n][1] if n in PAGE_NAME else G[n]['label']} for n in order],
        'nodes': [[s['name'], gi[s['group']], s['desc'], vi.get(s['name'], '')] for s in skills],
+       'dirs': [s['rel'].rsplit('/', 1)[0] if '/' in s['rel'] else '' for s in skills],  # the group folder each one sits in
        'links': sorted(pairs.values())}
 SLOT = '/*__SKILL_DATA__*/null'
 page = assemble(TEMPLATE)

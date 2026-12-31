@@ -12,17 +12,28 @@ Skills from [affaan-m/ECC](https://github.com/affaan-m/ECC), [arjun988/blender-s
 
 Own skills, written for this repo: `nested-radius`, `scrollable-tabs`, `folder-tabs`, `app-shell`, `pill-buttons` (UI details based on Ariakit's public design posts) and `motion-curves` (easing curves, carried between After Effects, the web, Remotion, Lottie and Blender); see `.own-skills-source`.
 
+## How the folder is laid out
+
+Each skill sits in the folder of its group: `Blender/blender-anything/SKILL.md`, `ECC/…`, `Web Design/…`. A group whose
+name matches one of its skills ends in ` Skills` (`Caveman Skills/caveman`), because the Mac's disk does not tell
+`Caveman` from `caveman`. Shared files stay with their group (`Blender/references`), and each group keeps its licence.
+
+Claude Code looks for skills one level down only (`~/.claude/skills/<name>/SKILL.md`), and an entry there may be a link.
+So `~/.claude/skills` is a folder of links, one per skill, written by `tools/link_skills.py`. A newly installed skill can
+sit at the top until it gets a group folder; it is linked too.
+
 ## Set up on another machine
 
 Two steps, once per machine. After that the skills update themselves every time a Claude session starts.
 
-**1. Clone the repo as the personal skills folder**
+**1. Clone the repo and link the skills**
 
 ```bash
-git clone https://github.com/ngwyren/Skills.git ~/.claude/skills
+git clone https://github.com/ngwyren/Skills.git ~/Claude/Skills
+python3 ~/Claude/Skills/tools/link_skills.py
 ```
 
-If `~/.claude/skills` already exists, move it aside first.
+If `~/.claude/skills` is a real folder of other skills, they are left as they are; only links are written.
 
 **2. Add the auto-update hook**
 
@@ -36,7 +47,7 @@ Merge this into `~/.claude/settings.json` (keep whatever is already there):
         "hooks": [
           {
             "type": "command",
-            "command": "GIT_TERMINAL_PROMPT=0 git -C \"$HOME/.claude/skills\" pull --ff-only -q 2>/dev/null || true",
+            "command": "GIT_TERMINAL_PROMPT=0 git -C \"$HOME/Claude/Skills\" pull --ff-only -q 2>/dev/null; python3 \"$HOME/Claude/Skills/tools/link_skills.py\" >/dev/null 2>&1 || true",
             "timeout": 30,
             "async": true
           }
@@ -47,15 +58,15 @@ Merge this into `~/.claude/settings.json` (keep whatever is already there):
 }
 ```
 
-The command is written for macOS, Linux, and Windows with Git Bash. On Windows without Git Bash, hooks run in PowerShell, so use `git -C "$HOME\.claude\skills" pull --ff-only -q` instead.
+The command is written for macOS, Linux, and Windows with Git Bash.
 
 ## How syncing works
 
-- Each machine pulls from this repo when a session starts, so new skills show up in the next session.
+- Each machine pulls from this repo when a session starts and links any new skill, so it shows up in the next session.
 - To publish a change, commit and push from the machine where it was made:
 
 ```bash
-git -C ~/.claude/skills add -A && git -C ~/.claude/skills commit -m "Update skills" && git -C ~/.claude/skills push
+git -C ~/Claude/Skills add -A && git -C ~/Claude/Skills commit -m "Update skills" && git -C ~/Claude/Skills push
 ```
 
 - The pull is fast-forward only. If two machines changed the same files before syncing, it stops without merging and the conflict has to be resolved by hand.
