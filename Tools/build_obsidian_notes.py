@@ -1,20 +1,20 @@
 """Write every skill in this repo into an Obsidian vault, so Graph view shows them as a network.
 
-    python tools/build_obsidian_notes.py "<vault>" [skills-repo] [--group-colours] [--site]
-    uv run --with pyyaml python tools/build_obsidian_notes.py "<vault>"
+    python Tools/build_obsidian_notes.py "<vault>" [skills-repo] [--group-colours] [--site]
+    uv run --with pyyaml python Tools/build_obsidian_notes.py "<vault>"
 
 What it writes:
 - <vault>/Skills/<group>/<skill>.md: description, group, the 3 closest skills, link to the source file, full SKILL.md.
 - <vault>/Skills/Nhóm <group>.md: one note per source group, and <vault>/Skills/Tất cả skill.md as the index.
 - <vault>/Skills/skill-network.html: the same skills as a 3D network of neurons that turns slowly and can be rotated,
-  one cluster per group (the page put together from tools/skill_network/ and filled with the data), linked from the index note and opened in a
-  browser. Clicking a skill there opens its card. Served by tools/skill_live.py, the page also follows
+  one cluster per group (the page put together from Tools/skill_network/ and filled with the data), linked from the index note and opened in a
+  browser. Clicking a skill there opens its card. Served by Tools/skill_live.py, the page also follows
   the Claude Code sessions on this machine: skills they are using turn black, the rest stay grey. The page is in
-  English; an opened skill's description shows in Vietnamese, from tools/skills_vi.json.
+  English; an opened skill's description shows in Vietnamese, from Tools/skills_vi.json.
 - The Graph view look in <vault>/.obsidian/graph.json and the CSS snippet <vault>/.obsidian/snippets/skill-graph.css
   (switched on in appearance.json): black sky, electric-blue links, blue skill nodes and white group notes.
   --group-colours gives each group its own colour instead.
-- --site: skill-network.html for the web (GitHub Pages, see tools/publish_site.py): no paths on this machine,
+- --site: skill-network.html for the web (GitHub Pages, see Tools/publish_site.py): no paths on this machine,
   SKILL.md links go to the repository on GitHub, and the page says the sessions show only on the owner's machine.
 
 <vault>/Skills is rewritten on each run, and notes of skills that are gone are removed. The script only touches
@@ -63,7 +63,7 @@ def assemble(src):
     return re.sub(r'^/\*@include (\S+)\*/\n', lambda m: read(m.group(1)), read('page.html'), flags=re.M)
 
 
-LIVE_PORT = 8742  # PORT in tools/skill_live.py, which serves the page with the sessions' activity
+LIVE_PORT = 8742  # PORT in Tools/skill_live.py, which serves the page with the sessions' activity
 LIVE_URL = f'http://127.0.0.1:{LIVE_PORT}/'
 LIVE_CMD = (f'uv run --no-project python "{os.path.join(os.path.dirname(os.path.abspath(__file__)), "skill_live.py")}" '
             f'"{os.path.abspath(VAULT)}" --detach --open')
@@ -95,7 +95,7 @@ GROUPS = [
     ('Anthropic', 'anthropic', '0AAC23', 'https://github.com/anthropics/skills', 'anthropics/skills',
      'Skill chính thức của Anthropic: thiết kế canvas, nghệ thuật thuật toán, frontend, theme, xây MCP server, '
      'test web app, web artifacts và đồng soạn tài liệu.'),
-    ('Tự viết', 'tu-viet', '9887EF', '', 'tự viết cho repo này',
+    ('Custom', 'custom', '9887EF', '', 'tự viết cho repo này',
      'Skill viết riêng cho repo này về chi tiết giao diện: bo góc lồng nhau, tab cuộn, folder tabs, app shell, '
      'nút bo tròn. Dựa trên các bài thiết kế công khai của Ariakit. Kèm motion-curves về đường cong chuyển động.'),
     ('Archify', 'archify', 'B8834A', 'https://github.com/tt-a1i/archify', 'tt-a1i/archify',
@@ -120,7 +120,7 @@ GROUPS = [
 # Colours: a palette checked for colour-blind and normal-vision separation on the dark background, in a fixed order.
 G = {g[0]: dict(slug=g[1], color=g[2], url=g[3], label=g[4], desc=g[5]) for g in GROUPS}
 # The network page is in English: there the two groups with Vietnamese names get English ones (the notes keep theirs).
-PAGE_NAME = {'Tự viết': ('Own', 'written for this repo'), 'Khác': ('Other', 'not sorted into a group yet')}
+PAGE_NAME = {'Custom': ('Custom', 'written for this repo'), 'Khác': ('Other', 'not sorted into a group yet')}
 
 CAVEMAN = set('caveman ultracave megacave caveman-help caveman-commit caveman-review caveman-explore '
               'investigate-first surgical-patch safe-refactor lean-build migration verify-and-stop'.split())
@@ -144,7 +144,7 @@ def group_of(name, commit):
     if name in ('blender-anything', 'cinematic-blender-shots'):  # from other repos than the rest of the group, but the same subject
         return 'Blender'
     if name == 'motion-curves':  # written for this repo, by name for the same reason
-        return 'Tự viết'
+        return 'Custom'
     c = commit or ''
     if c.startswith('5903c7f'):
         return 'ECC'
@@ -157,7 +157,7 @@ def group_of(name, commit):
     if c.startswith('c986ab3'):
         return 'Remotion' if name.startswith('remotion') else 'Anthropic' if name in ANTH else None
     if c.startswith(('859dd80', 'e529b38')):
-        return 'Tự viết'
+        return 'Custom'
     if c.startswith('dbad12f'):
         return 'Archify'
     if c.startswith(('6003697', '162ca83')):  # marketingskills, plus humanizer added with marketing-psychology
@@ -446,7 +446,7 @@ root = ['---', 'tags:', '  - nhom-skill', '---', '# Tất cả skill', '',
         'skill cùng nhóm tụ thành một cụm, đường mảnh nối các skill gần nghĩa. Mạng luôn tự quay chậm; trên touchpad vuốt hai ngón để xoay, kéo '
         'ba ngón để di chuyển, chụm hai ngón để phóng to (chuột: kéo nút giữa để xoay, cuộn để phóng to), bấm một nơ-ron để bay tới gần, đọc mô tả tiếng Việt của nó và mở lại ghi chú ở đây; bấm tên một nhóm '
         'để chỉ xem nhóm đó. Chữ trên trang là tiếng Anh, riêng mô tả skill là tiếng Việt.',
-        f'- **Theo dõi các phiên Claude:** khi server `tools/skill_live.py` chạy, trang ở [{LIVE_URL}]({LIVE_URL}) cho thấy '
+        f'- **Theo dõi các phiên Claude:** khi server `Tools/skill_live.py` chạy, trang ở [{LIVE_URL}]({LIVE_URL}) cho thấy '
         'phiên nào đang làm việc: skill mà một phiên đang dùng có màu đen, skill không chạy màu xám. Mở trang từ file cũng '
         f'tự chuyển sang đó. Bật server: `{LIVE_CMD}`',
         '- Mở Graph view bằng Ctrl+G, hoặc biểu tượng đồ thị ở thanh bên trái.',
@@ -454,7 +454,7 @@ root = ['---', 'tags:', '  - nhom-skill', '---', '# Tất cả skill', '',
          '- Nút trắng là ghi chú nhóm, nút xanh là skill; đường nối giữa hai skill nghĩa là chúng gần nghĩa.'),
         '- Gõ `path:Skills/Blender` vào ô lọc của Graph view để chỉ xem một nhóm.', '',
         '## Cập nhật', '',
-        'Thư mục Skills được soạn tự động bằng `tools/build_obsidian_notes.py` trong repo Skills. Khi skill thay đổi, '
+        'Thư mục Skills được soạn tự động bằng `Tools/build_obsidian_notes.py` trong repo Skills. Khi skill thay đổi, '
         'chạy lại script đó hoặc nhờ Claude. Đừng sửa tay trong thư mục này vì lần soạn sau sẽ ghi đè.']
 write(os.path.join(OUT, 'Tất cả skill.md'), '\n'.join(root))
 for p in old - written:  # notes of skills that are gone
@@ -476,7 +476,7 @@ for i in range(N):
             shared = vecs[a].keys() & vecs[b].keys()
             sim = sum(vecs[a][t] ** 2 for t in shared) / (norms[a] * norms[b])
             pairs[a, b] = [a, b, round(100 * sim), ', '.join(sorted(shared, key=lambda t: (-idf[t], t))[:3])]
-# Vietnamese descriptions, kept in tools/skills_vi.json as {skill: {"en": key of the English it was made from, "vi": text}}.
+# Vietnamese descriptions, kept in Tools/skills_vi.json as {skill: {"en": key of the English it was made from, "vi": text}}.
 # One made from an older English description is left out until it is redone, and the page shows the English.
 VI_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skills_vi.json')
 en_key = lambda text: hashlib.sha1(text.encode('utf-8')).hexdigest()[:12]
@@ -486,7 +486,7 @@ try:
 except FileNotFoundError:
     VI = {}
 except ValueError as e:  # a typo there would drop every Vietnamese description without a word
-    sys.exit(f'tools/skills_vi.json is not valid JSON ({e}); fix it and run again.')
+    sys.exit(f'Tools/skills_vi.json is not valid JSON ({e}); fix it and run again.')
 except OSError as e:
     warn.append(f'could not read {VI_FILE}: {e}')
     VI = {}
@@ -513,11 +513,11 @@ net = {'repo': web_repo() if SITE else REPO_URL,
        'links': sorted(pairs.values())}
 SLOT = '/*__SKILL_DATA__*/null'
 page = assemble(TEMPLATE)
-# a stamp of this build: a page that tools/skill_live.py serves reloads itself when the stamp changes
+# a stamp of this build: a page that Tools/skill_live.py serves reloads itself when the stamp changes
 net['built'] = hashlib.sha1((page + json.dumps(net, ensure_ascii=False, sort_keys=True)).encode('utf-8')).hexdigest()[:12]
 untranslated = [s['name'] for s in skills if s['name'] not in vi]
 print(f'Vietnamese descriptions: {len(vi)}/{N}' + (f" (none yet for {', '.join(untranslated[:8])}"
-      f"{', …' if len(untranslated) > 8 else ''}: add them to tools/skills_vi.json)" if untranslated else ''))
+      f"{', …' if len(untranslated) > 8 else ''}: add them to Tools/skills_vi.json)" if untranslated else ''))
 if SLOT in page:
     write(PAGE, page.replace(SLOT, json.dumps(net, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
 else:
@@ -528,7 +528,7 @@ LOOK = {'showTags': False, 'showAttachments': False, 'hideUnresolved': True, 'sh
         'textFadeMultiplier': 0, 'nodeSizeMultiplier': 1.15, 'lineSizeMultiplier': 0.6,
         'centerStrength': 0.25, 'repelStrength': 16, 'linkStrength': 0.7, 'linkDistance': 110}
 CSS = '''/* skill-graph: "optical backbone" look for Graph view (black sky, faint stars, electric-blue links),
-   written by tools/build_obsidian_notes.py */
+   written by Tools/build_obsidian_notes.py */
 .workspace-leaf-content[data-type="graph"] .view-content {
   background-color: #04060a;
   background-image:

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Live feed for skill-network.html: which Claude Code sessions on this machine are working, and which skills they use.
 
-    uv run --no-project python tools/skill_live.py "<path to vault>"             # serves http://127.0.0.1:8742/
-    uv run --no-project python tools/skill_live.py "<path to vault>" --detach    # the same, in the background
-    uv run --no-project python tools/skill_live.py --stop
+    uv run --no-project python Tools/skill_live.py "<path to vault>"             # serves http://127.0.0.1:8742/
+    uv run --no-project python Tools/skill_live.py "<path to vault>" --detach    # the same, in the background
+    uv run --no-project python Tools/skill_live.py --stop
 
 The page that build_obsidian_notes.py writes shows every skill as a grey neuron. Opened from this server, it also
 follows the sessions: a skill that a working session is using turns black, and a panel lists the sessions with what
@@ -1090,7 +1090,7 @@ class Handler(BaseHTTPRequestHandler):
                 raw, packed = self.page()
                 self.reply(200, raw, 'text/html; charset=utf-8', packed)
             except OSError:
-                self.reply(503, 'skill-network.html is missing: run tools/build_obsidian_notes.py first.'.encode(),
+                self.reply(503, 'skill-network.html is missing: run Tools/build_obsidian_notes.py first.'.encode(),
                            'text/plain; charset=utf-8')
         elif path == '/live':
             self.stream()
@@ -1231,7 +1231,7 @@ def detach(a, page, url):
 
 
 def site_origins():
-    """Where the skill network is published (GitHub Pages of this repository's owner, see tools/publish_site.py)."""
+    """Where the skill network is published (GitHub Pages of this repository's owner, see Tools/publish_site.py)."""
     try:
         url = subprocess.run(['git', '-C', os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'remote',
                               'get-url', 'origin'], capture_output=True, text=True, timeout=5).stdout.strip()
@@ -1269,8 +1269,8 @@ def main():
         return 0
     page = find_page(a.page) if a.page else None
     if not page:
-        print('Give the Obsidian vault (or skill-network.html) that tools/build_obsidian_notes.py wrote, e.g.\n'
-              '  uv run --no-project python tools/skill_live.py "<path to vault>"')
+        print('Give the Obsidian vault (or skill-network.html) that Tools/build_obsidian_notes.py wrote, e.g.\n'
+              '  uv run --no-project python Tools/skill_live.py "<path to vault>"')
         return 2
     if a.detach:
         code = detach(a, page, url)

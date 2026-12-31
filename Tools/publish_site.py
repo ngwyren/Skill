@@ -1,10 +1,10 @@
 """Publish the skill network to GitHub Pages: build it for the web and put it on the gh-pages branch.
 
-    python3 tools/publish_site.py
+    python3 Tools/publish_site.py
 
 The page goes up at https://<owner>.github.io/<repository>/ (GitHub Pages serves the gh-pages branch). It is built
 with build_obsidian_notes.py --site, so it carries no paths on this machine; the Claude sessions show live only in
-the copy that tools/skill_live.py serves on this Mac. The gh-pages branch holds only the page, and each run replaces
+the copy that Tools/skill_live.py serves on this Mac. The gh-pages branch holds only the page, and each run replaces
 it, so its history is one commit: the build of the commit of main it was made from.
 """
 import os

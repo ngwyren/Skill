@@ -7,7 +7,7 @@
     BAND_W.length = BAND_C[0].length = BAND_C[1].length = 0;
     for (let f = 0; f < BANDS; f++) {
       const t = (f + .5) / BANDS; BAND_W.push(.55 + .7 * t);
-      for (const fo of [0, 1]) { const al = (.16 + .4 * t * t) * (fo ? .85 : 1); BAND_C[fo].push(`rgba(${GREY},${al.toFixed(3)})`, `rgba(${GREY},${(al * .75).toFixed(3)})`); }
+      for (const fo of [0, 1]) { const al = (.16 + .4 * t * t) * (fo ? .85 : 1); BAND_C[fo].push(`rgba(${GREY},${al.toFixed(3)})`, `rgba(${GREY},${(al * .4).toFixed(3)})`); } // links across groups: faint
     }
     DIM_C = `rgba(${GREY},.12)`;
     DOT_C = Array.from({ length: SB }, (_, f) => `rgba(${GREY},${(.42 + .58 * (f + .5) / SB).toFixed(3)})`);

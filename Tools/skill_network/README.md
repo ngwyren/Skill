@@ -1,7 +1,7 @@
 # The skill network page
 
-`tools/build_obsidian_notes.py` puts these files together into one self-contained page,
-`<vault>/Skills/skill-network.html`, and fills in the skill data. `tools/skill_live.py` serves that page with the
+`Tools/build_obsidian_notes.py` puts these files together into one self-contained page,
+`<vault>/Skills/skill-network.html`, and fills in the skill data. `Tools/skill_live.py` serves that page with the
 Claude sessions' activity.
 
 - `page.html`: the markup. The line `/*@include style.css*/` is replaced by `style.css`, and `/*@include js/*/`

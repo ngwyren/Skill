@@ -5,7 +5,7 @@ skills one level down only (~/.claude/skills/<name>/SKILL.md), and a <name> ther
 So this writes one link per skill, plus one per shared folder inside a group (Blender/references), which the skills
 reach as ../references. A skill not yet put in a group folder (just installed at the top) is linked too.
 
-    python3 tools/link_skills.py            # run by the SessionStart hook after the repo is pulled
+    python3 Tools/link_skills.py            # run by the SessionStart hook after the repo is pulled
 
 Only links are touched: a real folder or file in ~/.claude/skills is never moved or deleted. Links that point into
 this repo and lead nowhere any more are removed.
@@ -14,7 +14,7 @@ import os
 import sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NOT_GROUPS = {'tools', 'agents', 'Skills-Network', '.git', '.github'}
+NOT_GROUPS = {'Tools', 'Agents', 'Docs', 'Skills Network', '.git', '.github'}
 
 
 def skill_dirs(root=R):

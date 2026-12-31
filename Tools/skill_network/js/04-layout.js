@@ -5,7 +5,7 @@
     const rg = gSize.map(n => 34 * Math.cbrt(Math.max(1, n)));
     const cx = new Float64Array(GN), cy = new Float64Array(GN), cz = new Float64Array(GN), others = bySize.slice(1), m = others.length;
     others.forEach((k, j) => { // the biggest group starts in the middle, the others spread around it
-      const yy = m === 1 ? 0 : (1 - 2 * (j + .5) / m) * .8, rr = Math.sqrt(1 - yy * yy), th = j * 2.39996, d = rg[bySize[0]] + rg[k] + 60;
+      const yy = m === 1 ? 0 : (1 - 2 * (j + .5) / m) * .8, rr = Math.sqrt(1 - yy * yy), th = j * 2.39996, d = rg[bySize[0]] + rg[k] + 150; // room between the clusters, so no group sits inside another
       cx[k] = Math.cos(th) * rr * d; cy[k] = yy * d; cz[k] = Math.sin(th) * rr * d;
     });
     for (let i = 0; i < N; i++) {
@@ -14,7 +14,7 @@
     }
     const vx = new Float64Array(N), vy = new Float64Array(N), vz = new Float64Array(N);
     const fx = new Float64Array(N), fy = new Float64Array(N), fz = new Float64Array(N), gc = new Float64Array(GN * 3);
-    const ITER = 300, KR = 900, KS = .08, KX = .008, KC = .05, KG = .008;
+    const ITER = 300, KR = 900, KS = .08, KX = .002, KC = .06, KG = .004;
     for (let it = 0; it < ITER; it++) {
       fx.fill(0); fy.fill(0); fz.fill(0);
       for (let i = 0; i < N; i++) { // every pair pushes apart, a little harder across groups
@@ -23,7 +23,7 @@
         for (let j = i + 1; j < N; j++) {
           let dx = xi - X[j], dy = yi - Y[j], dz = zi - Z[j], d2 = dx * dx + dy * dy + dz * dz;
           if (d2 < 1) { dx = rand() - .5; dy = rand() - .5; dz = rand() - .5; d2 = 1; }
-          const f = (g === gi[j] ? KR : KR * 1.5) / (d2 * Math.sqrt(d2));
+          const f = (g === gi[j] ? KR : KR * 4) / (d2 * Math.sqrt(d2));
           ax += dx * f; ay += dy * f; az += dz * f; fx[j] -= dx * f; fy[j] -= dy * f; fz[j] -= dz * f;
         }
         fx[i] += ax; fy[i] += ay; fz[i] += az;
@@ -85,7 +85,7 @@
   // is laid in beside the skills it is closest to, and the rest stay where they were instead of being laid out anew.
   // Each place keeps its skill's group too: a skill moved to another group is laid in again beside its new group.
   // (v2: places kept before groups were stored are dropped once, so the network is laid out anew that one time.)
-  const PLACES_KEY = 'skill-net3d-places2';
+  const PLACES_KEY = 'skill-net3d-places3';
   function savePlaces() {
     try {
       const v = {};
