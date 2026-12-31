@@ -1,3 +1,6 @@
 # Python caches made when the tools run
 __pycache__/
 *.pyc
+
+# the Obsidian vault and live page built from this repo (tools/build_obsidian_notes.py), and its server log
+/Skills-Network/
