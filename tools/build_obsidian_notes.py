@@ -80,7 +80,7 @@ GROUPS = [
     ('ECC', 'ecc', '338CED', 'https://github.com/affaan-m/ECC', 'affaan-m/ECC',
      'Bộ lớn nhất, từ Everything Claude Code 2.2.3: mẫu code cho từng ngôn ngữ và framework, kiểm thử, '
      'bảo mật, vận hành agent, nghiên cứu, nội dung và vận hành kinh doanh.'),
-    ('Blender', 'blender', 'E76624', 'https://github.com/arjun988/blender-skills', 'arjun988/blender-skills, TiElixir/blender-anything',
+    ('Blender', 'blender', 'E76624', 'https://github.com/arjun988/blender-skills', 'arjun988/blender-skills, TiElixir/blender-anything, Prithvi-Web/cinematic-city-blender',
      'Dựng 3D trong Blender qua MCP: mô hình, vật liệu, ánh sáng, máy quay, animation, phong cách hình ảnh, '
      'thể loại game và xuất file sang game engine. Kèm blender-anything để dựng lại cảnh thật từ video.'),
     ('Matt Pocock', 'matt-pocock', '00A888', 'https://github.com/mattpocock/skills', 'mattpocock/skills',
@@ -145,7 +145,7 @@ def group_of(name, commit):
     """The group of a skill, from the commit that first added its SKILL.md."""
     if name == 'ui-ux-pro-max':  # by name: it gets its group before it is committed, so it is born into it on the page
         return 'UI UX Pro Max'
-    if name == 'blender-anything':  # from another repo than the rest of the group, but the same subject
+    if name in ('blender-anything', 'cinematic-blender-shots'):  # from other repos than the rest of the group, but the same subject
         return 'Blender'
     if name == 'motion-curves':  # written for this repo, by name for the same reason
         return 'Tự viết'
