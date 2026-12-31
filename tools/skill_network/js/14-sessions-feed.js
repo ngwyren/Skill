@@ -73,12 +73,13 @@
     if (i === undefined && v.includes(':')) i = byName.get(v.slice(v.lastIndexOf(':') + 1));
     return i === undefined ? -1 : i;
   };
+  let liveFast = false; // something quick is moving (a ring coming or going, a spark, a signal, an impulse), not just a breath
   function stepLive(dt, now) {
-    let busy = false, running = false;
+    let busy = false, running = false, fast = false;
     const k = 1 - Math.exp(-dt * 6);
     for (let i = 0; i < N; i++) {
       const d = RUN[i] - ACT[i];
-      if (d) { busy = true; ACT[i] = RM || Math.abs(d) < .01 ? RUN[i] : ACT[i] + d * k; }
+      if (d) { busy = fast = true; ACT[i] = RM || Math.abs(d) < .01 ? RUN[i] : ACT[i] + d * k; }
       if (ACT[i] > KEPT + .02) running = true;
     }
     if (running && live && !RM) busy = true; // a skill in use now keeps its ring breathing, even with the turn stopped
@@ -90,7 +91,8 @@
       if (u >= 1 + IMP_TAIL) impulses.splice(q, 1); // once its tail has sunk in too
     }
     const fade = Math.exp(-dt / .7);
-    for (let i = 0; i < N; i++) if (SPK[i]) { busy = true; SPK[i] = SPK[i] < .01 ? 0 : SPK[i] * fade; }
+    for (let i = 0; i < N; i++) if (SPK[i]) { busy = fast = true; SPK[i] = SPK[i] < .01 ? 0 : SPK[i] * fade; }
+    liveFast = fast || signals.length > 0 || impulses.length > 0;
     return busy || signals.length > 0 || impulses.length > 0;
   }
   function applyState(st) {

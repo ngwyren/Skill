@@ -89,7 +89,7 @@
   // pixels: on a Retina screen a full-size canvas is about five million pixels a frame, and the glass panes blur it again.
   // In motion the softer lines do not show; 150 ms after the hand stops the next frame is sharp again. If frames are still
   // late while moving, it steps down further, to one canvas pixel per CSS pixel at the least.
-  let handAt = -1e9, quickRes = 1.5, slowN = 0, drawnAt = 0;
+  let handAt = -1e9, quickRes = 1.5, slowN = 0, drawnAt = 0, lastIdle = 0;
   const handMoving = now => handOn() || !!fly || !!zoomTo || now - handAt < 150 || wp !== 0 || Math.abs(wy) > Math.abs(SPIN) * 1.5;
   // How fast the screen refreshes: the shortest gap between calls of late. On a faster screen than 60 Hz the network is
   // drawn about 60 times a second (every other refresh at 120 or 144 Hz), as Safari does on a Mac: each frame then has
@@ -113,7 +113,11 @@
       // for while drawing (a name lit under a still pointer) is kept for the next one
       const quick = DPR > 1 && !RM && handMoving(now), res = quick ? Math.min(DPR, quickRes) : DPR;
       if (res !== RES) { setRes(res); dirty = true; }
+      // the slow turn alone moves a dot a fraction of a pixel a frame: 30 frames a second are enough for it
+      const idle = (moving || busy) && !quick && !liveFast && !born && !dirty && !cross && !fly && !zoomTo && now - (drawnAt || lastIdle) < 1000 / 30 - 3;
+      if (idle) { requestAnimationFrame(frame); return; }
       if (moving || busy || born || dirty || cross) {
+        lastIdle = now;
         if (quick && drawnAt && now - drawnAt < 250) { // late frames while moving: one step fewer pixels (a long gap is a hidden tab, not a slow one)
           const want = 1000 / 60 * Math.max(1, Math.floor(1000 / beat / 60 + .25));
           slowN = now - drawnAt > want * 1.4 ? slowN + 1 : Math.max(0, slowN - 1);
