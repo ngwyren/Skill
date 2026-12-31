@@ -29,8 +29,8 @@ Two steps, once per machine. After that the skills update themselves every time 
 **1. Clone the repo and link the skills**
 
 ```bash
-git clone https://github.com/ngwyren/Skills.git ~/Claude/Skills
-python3 ~/Claude/Skills/tools/link_skills.py
+git clone https://github.com/ngwyren/Skills.git ~/Documents/Claude/Skills
+python3 ~/Documents/Claude/Skills/Tools/link_skills.py
 ```
 
 If `~/.claude/skills` is a real folder of other skills, they are left as they are; only links are written.
@@ -47,7 +47,7 @@ Merge this into `~/.claude/settings.json` (keep whatever is already there):
         "hooks": [
           {
             "type": "command",
-            "command": "GIT_TERMINAL_PROMPT=0 git -C \"$HOME/Claude/Skills\" pull --ff-only -q 2>/dev/null; python3 \"$HOME/Claude/Skills/tools/link_skills.py\" >/dev/null 2>&1 || true",
+            "command": "GIT_TERMINAL_PROMPT=0 git -C \"$HOME/Documents/Claude/Skills\" pull --ff-only -q 2>/dev/null; python3 \"$HOME/Documents/Claude/Skills/Tools/link_skills.py\" >/dev/null 2>&1 || true",
             "timeout": 30,
             "async": true
           }
@@ -66,7 +66,7 @@ The command is written for macOS, Linux, and Windows with Git Bash.
 - To publish a change, commit and push from the machine where it was made:
 
 ```bash
-git -C ~/Claude/Skills add -A && git -C ~/Claude/Skills commit -m "Update skills" && git -C ~/Claude/Skills push
+git -C ~/Documents/Claude/Skills add -A && git -C ~/Documents/Claude/Skills commit -m "Update skills" && git -C ~/Documents/Claude/Skills push
 ```
 
 - The pull is fast-forward only. If two machines changed the same files before syncing, it stops without merging and the conflict has to be resolved by hand.
