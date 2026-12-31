@@ -71,11 +71,16 @@
     o[0] = p * X[a] + q * QX[k] + r * X[b]; o[1] = p * Y[a] + q * QY[k] + r * Y[b]; o[2] = p * Z[a] + q * QZ[k] + r * Z[b];
   }
   // ---------- sizes ----------
+  function setRes(r) { // how many canvas pixels per CSS pixel the network is drawn at: the screen's, or fewer while it moves
+    if (r === RES) return;
+    RES = r; cv.width = Math.round(W * r); cv.height = Math.round(H * r);
+  }
   function resize() {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     if (dpr !== DPR) dropSprites(); // the text images are drawn for the screen's pixel size
     DPR = dpr; W = innerWidth; H = innerHeight;
-    for (const c of [sky, cv]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+    sky.width = Math.round(W * DPR); sky.height = Math.round(H * DPR);
+    RES = 0; setRes(DPR);
     const wide = W >= 900;
     stage.l = wide ? 344 : 12; stage.r = wide ? W - 40 : W - 12; stage.t = wide ? 70 : 112; stage.b = wide ? H - 60 : H - 150;
     CX0 = (stage.l + stage.r) / 2; CY0 = (stage.t + stage.b) / 2;

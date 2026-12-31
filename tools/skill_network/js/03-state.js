@@ -1,5 +1,5 @@
   // ---------- state ----------
-  let W = 0, H = 0, DPR = 1, CX0 = 0, CY0 = 0, FL = 1, R = 1, fitD = 1;
+  let W = 0, H = 0, DPR = 1, RES = 1, CX0 = 0, CY0 = 0, FL = 1, R = 1, fitD = 1;
   const stage = { l: 0, r: 0, t: 0, b: 0 };
   const cam = { yaw: YAW0, pitch: PITCH0, d: 1, tx: 0, ty: 0, tz: 0 }; // orbits the target point (tx, ty, tz) at distance d
   let fly = null, zoomTo = null, drag = null, pinch = null, wy = 0, wp = 0, spinDir = 1, ptr = null;

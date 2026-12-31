@@ -85,6 +85,12 @@
     return moving;
   }
   let last = 0, frameDt = 0, frameErr = false;
+  // While a hand moves the network (a drag, a pinch, the wheel, a zoom or a flight still gliding) it is drawn at fewer
+  // pixels: on a Retina screen a full-size canvas is about five million pixels a frame, and the glass panes blur it again.
+  // In motion the softer lines do not show; 150 ms after the hand stops the next frame is sharp again. If frames are still
+  // late while moving, it steps down further, to one canvas pixel per CSS pixel at the least.
+  let handAt = -1e9, quickRes = 1.5, slowN = 0, drawnAt = 0;
+  const handMoving = now => handOn() || !!fly || !!zoomTo || now - handAt < 150 || wp !== 0 || Math.abs(wy) > Math.abs(SPIN) * 1.5;
   // How fast the screen refreshes: the shortest gap between calls of late. On a faster screen than 60 Hz the network is
   // drawn about 60 times a second (every other refresh at 120 or 144 Hz), as Safari does on a Mac: each frame then has
   // twice the time, and the glass over the moving network is worked out half as often, so frames stop being missed.
@@ -105,7 +111,16 @@
       PULSE = RM || !live ? 0 : .5 - .5 * Math.cos(now * TAU / 1400); // one breath every 1.4 s
       // a card crossing to the other side of its dot, and names still fading in or out, want more frames; a redraw asked
       // for while drawing (a name lit under a still pointer) is kept for the next one
-      if (moving || busy || born || dirty || cross) { dirty = false; draw(now); dirty = dirty || labelsMoving; }
+      const quick = DPR > 1 && !RM && handMoving(now), res = quick ? Math.min(DPR, quickRes) : DPR;
+      if (res !== RES) { setRes(res); dirty = true; }
+      if (moving || busy || born || dirty || cross) {
+        if (quick && drawnAt && now - drawnAt < 250) { // late frames while moving: one step fewer pixels (a long gap is a hidden tab, not a slow one)
+          const want = 1000 / 60 * Math.max(1, Math.floor(1000 / beat / 60 + .25));
+          slowN = now - drawnAt > want * 1.4 ? slowN + 1 : Math.max(0, slowN - 1);
+          if (slowN > 12 && quickRes > 1) { quickRes = Math.max(1, quickRes - .25); slowN = 0; }
+        }
+        drawnAt = now; dirty = false; draw(now); dirty = dirty || labelsMoving;
+      } else drawnAt = 0;
     } catch (err) { // said once, and the next frame tries again: one bad frame must not stop the network for good
       if (!frameErr) { frameErr = true; console.error('skill-net: a frame failed', err); showStatus('Something went wrong drawing the network. Reload the page.'); }
     }

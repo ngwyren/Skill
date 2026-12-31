@@ -10,7 +10,7 @@
     }
     return best;
   }
-  function touched() { dirty = true; }
+  function touched() { dirty = true; handAt = performance.now(); }
   function pickGroup(mx, my) { // a group name drawn over the network, with a little room round it
     for (let n = GLB.length - 1; n >= 0; n--) {
       const b = GLB[n];
