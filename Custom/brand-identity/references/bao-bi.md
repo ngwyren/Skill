@@ -9,6 +9,8 @@ Bao bì phải nói được ngay, từ xa, giữa hàng trăm sản phẩm khá
 - Khách quen thương hiệu, chỉ tìm vị: đưa vị lên trước tên.
 - Khách chưa biết cả thương hiệu lẫn món này (hay gặp ở hàng xuất khẩu): hình món ăn và tên loại sản phẩm bằng ngôn ngữ của họ phải hiểu được ngay, không kém tên thương hiệu. Người ta không mua thứ họ không biết là gì.
 
+**Túi có khóa zip:** mặt thiết kế nhỏ hơn mặt túi. Trừ đường hàn các cạnh, vùng khóa zip và vết xé, lỗ treo, đáy gấp. Xin khuôn của nhà in trước; chưa có thì ghi số giả định và để trống phần trên cho khóa và lỗ treo.
+
 **Bán online khác bán trên kệ.** Thiết kế nhẹ nhàng hợp với màn hình có thể chìm hẳn khi đứng cạnh hàng tối màu trong siêu thị. Khi chuyển kênh, kiểm tra lại độ tương phản và cỡ chữ, không chỉ đổi kích thước.
 
 **Cách thử:**
@@ -41,30 +43,20 @@ Phân biệt hai cách dùng nguồn gốc:
 
 Cách đi sâu hơn: tìm trong đời thường (biển hiệu vẽ tay, bao gạo, nhãn cũ, gạch bông, hóa đơn giấy) thay vì trong biểu tượng du lịch. Nếu pha hai nền văn hóa, tránh dấu hiệu dễ đoán nhất của cả hai. Dùng thợ thật khi mượn một nghề truyền thống.
 
-Dùng tiếng Việt trên bao bì xuất khẩu như một lớp chữ trang trí có nghĩa thật là cách tạo bản sắc tốt, miễn là thông tin chính vẫn bằng ngôn ngữ người mua.
+Tiếng Việt trong tên thương hiệu hoặc khẩu hiệu là cách tạo bản sắc tốt trên hàng xuất khẩu. Chữ tiếng Việt ở chỗ khác thì phải kiểm tra từng nước: ở Mỹ, in to tên món bằng tiếng Việt có thể buộc cả nhãn phải song ngữ. Xem `nhan-xuat-khau.md`.
 
 ## Hàng xuất khẩu
 
-*Phần này là kiến thức nghề chung, không lấy từ hai trang nguồn. Kiểm tra lại quy định từng nước trước khi in.*
+Đọc `nhan-xuat-khau.md` trước khi dựng mặt bao bì đầu tiên: cỡ chữ bắt buộc, chỗ cho dị ứng, khối lượng, mã vạch và biểu tượng cảnh báo quyết định phần diện tích còn lại cho thương hiệu. Đọc `in-an.md` trước khi xuất file.
 
-- Chừa sẵn chỗ cho nhãn phụ, mã vạch, thông tin dinh dưỡng và nhà nhập khẩu ngay từ bản đầu. Chúng thay đổi theo thị trường.
 - Tách file: lớp thương hiệu dùng chung, lớp chữ thay theo nước.
-- Kiểm tra tên bằng ngôn ngữ của thị trường: đọc thế nào, có nghĩa xấu không, có dễ gõ không.
-- Chất gây dị ứng phải khai rõ và cách khai khác nhau theo nước. Với hàng Việt, chú ý mè, tôm cua, cá, đậu phộng, đậu nành, lúa mì, sữa, trứng.
-- Chỉ in chứng nhận và lời hứa sức khỏe khi có giấy tờ còn hiệu lực ở nước đó.
-- Thùng carton là bao bì thật. Người mua sỉ thấy nó trước tiên, nên có logo lớn, tên hàng, mã và hướng xếp rõ ràng.
+- Kiểm tra tên bằng ngôn ngữ của thị trường theo `ten-va-nhan-hieu.md`.
 
 ## Công ty phân phối và xuất khẩu (B2B)
 
-*Cũng là kiến thức nghề chung.*
+*Kiến thức nghề chung, không có nguồn riêng.*
 
-Trước tiên chọn cấu trúc:
-
-| Cấu trúc | Hợp khi |
-|---|---|
-| Công ty là thương hiệu chính | người mua là nhà nhập khẩu, siêu thị; hàng của nhiều nhà sản xuất |
-| Thương hiệu sản phẩm đứng riêng, công ty ghi nhỏ | bán tới người dùng cuối |
-| Hai tầng, liên kết bằng một chi tiết chung | có cả hai |
+Chọn cấu trúc thương hiệu trước, theo mục đầu của `ten-va-nhan-hieu.md`.
 
 Người mua B2B sợ nhất là giao trễ, sai hàng và khó liên lạc. Nhận diện nên làm cho sự chính xác *nhìn thấy được*: báo giá, packing list và hóa đơn gọn, cùng một khuôn; mã hàng nhất quán; một tên người liên hệ thật.
 

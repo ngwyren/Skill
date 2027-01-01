@@ -28,7 +28,9 @@ Chữ xuất hiện ở mọi nơi, kể cả chỗ không có logo, nên thư�
 - Hai kiểu là đủ: một kiểu có cá tính cho tiêu đề, một kiểu yên tĩnh cho nội dung. Phần càng biểu cảm càng cần một phần tĩnh đứng cạnh.
 - Để hai bên cân nhau: nếu hình minh họa vui nhộn, chữ nên chững lại, và ngược lại.
 - Chỉ nên vẽ chữ riêng khi chữ đó có giọng riêng rõ rệt, hoặc khi quy mô dùng lớn đến mức phí bản quyền cao hơn phí vẽ.
-- **Dấu tiếng Việt:** gõ thử `Ế Ộ Ữ Ặ ẫ ở Đ đ` ở đúng cỡ và độ đậm sẽ dùng. Nhiều font đẹp thiếu dấu, hoặc dấu chồng bị cắt khi dòng sít. Tăng khoảng cách dòng khi viết hoa có dấu. Nếu không xem được hình thì ghi "chưa thử".
+- **Dấu tiếng Việt:** gõ thử `Ế Ộ Ữ Ặ ẫ ở Đ đ` ở đúng cỡ và độ đậm sẽ dùng. Nhiều font đẹp thiếu dấu, hoặc dấu chồng bị cắt khi dòng sít. Loại font nếu dấu chạm vào chữ, nhạt hơn nét chữ, hoặc móc của `ươ` không khớp nhau. Nếu không xem được hình thì ghi "chưa thử".
+- **Khoảng cách dòng có dấu** (mức khởi điểm theo kinh nghiệm, không có con số chính thức): nội dung 1.5, tiêu đề 1.25 đến 1.3, tiêu đề viết hoa hai dòng từ 1.35. Đặt `ẮNG ỘNG` ngay dưới `gyp` rồi chỉnh đến khi không nét nào chạm nhau.
+- **Chuyển chữ về dạng NFC** trước khi dàn nhãn. Chữ `ề` có thể được lưu bằng một hoặc ba ký tự; lẫn hai dạng làm tìm kiếm và font bị lỗi.
 - **Font miễn phí có bộ chữ tiếng Việt** (tra trên Google Fonts tháng 1/2027). Nội dung: Be Vietnam Pro, Inter, Noto Sans, Work Sans, Lexend, Nunito. Tiêu đề: Bricolage Grotesque, Space Grotesk, Archivo, Anton, Oswald, Roboto Condensed, Baloo 2. Có chân: Lora, Fraunces, Playfair Display, Merriweather, Noto Serif. Hay được dùng nhưng bản Google **không** có tiếng Việt: Poppins, DM Sans, Bebas Neue.
 - Hàng xuất khẩu: liệt kê mọi ngôn ngữ trên nhãn, chọn sẵn font dự phòng cho ngôn ngữ mà font chính thiếu.
 - Chú ý chữ số, ký hiệu tiền và đơn vị nếu thương hiệu hay hiển thị giá, khối lượng.
@@ -42,7 +44,9 @@ Chữ xuất hiện ở mọi nơi, kể cả chỗ không có logo, nên thư�
 - Cỡ bảng màu: 3 đến 5 màu cho công ty hoặc sản phẩm đơn. Nhiều hơn khi cần phân biệt dòng sản phẩm, lúc đó ghi riêng "màu thương hiệu" và "màu vị".
 - Đen tuyền không phải lựa chọn duy nhất cho chữ. Một màu rất tối lấy từ sản phẩm (nâu cà phê, xanh lá đậm) thường hợp hơn.
 - Tránh mã màu rập khuôn như hồng cho nữ, xanh lá cho hàng hữu cơ, đỏ cho hàng châu Á, trừ khi cố ý.
-- **In ấn:** mã CMYK đổi bằng công thức từ HEX không đáng tin. Màu in cần mã Pantone hoặc bản in thử trên đúng chất liệu. Cam, xanh lá tươi và tím là những màu hay lệch nhất.
+- **Dựng thang đậm nhạt bằng OKLCH:** giữ nguyên sắc, đổi độ sáng (L) theo bậc, giảm độ đậm màu ở hai đầu. Trên nền trắng, mọi màu có L từ 0.55 trở xuống đạt 4.5:1, từ 0.65 trở xuống đạt 3:1. Đây là điểm bắt đầu; vẫn đo từng cặp bằng script.
+- **Ngưỡng tương phản** theo [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/): chữ thường 4.5:1, chữ lớn 3:1, nút, viền ô nhập và biểu tượng cần để hiểu 3:1. Chữ nằm trong logo được miễn, tiêu đề và nút mang màu thương hiệu thì không. WCAG 3 còn là bản nháp, chưa dùng để cam kết.
+- **In ấn:** mã CMYK đổi bằng công thức từ HEX không đáng tin. Màu in cần mã Pantone hoặc bản in thử trên đúng chất liệu. Cam, xanh lá tươi và tím là những màu hay lệch nhất. Giấy bóng và giấy nhám cho màu khác nhau, nên ghi mã Pantone kèm loại giấy và yêu cầu nhà in so với thẻ màu thật.
 
 ## Hình minh họa và linh vật
 

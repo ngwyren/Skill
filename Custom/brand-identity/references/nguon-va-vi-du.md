@@ -2,6 +2,8 @@
 
 Tóm tắt bằng lời riêng từ các bài trên The Brand Identity (TBI) và phần công khai của Brand Archive, xem tháng 1/2027. Đây là một phần chọn lọc: 28 bài TBI, 5 nhóm và 5 trang thương hiệu trên Brand Archive. Một số bài dài chỉ đọc phần đầu. Kết quả kinh doanh nêu trong bài là lời của studio hoặc khách hàng, chưa được kiểm chứng độc lập.
 
+Các file về nhãn hiệu, nhãn xuất khẩu, in ấn, bàn giao file, tài sản nhận diện và triển khai dẫn nguồn ngay tại chỗ (luật, tiêu chuẩn, tài liệu nền tảng, nghiên cứu), không lặp lại ở đây.
+
 Điều khoản của TBI cấm dùng script lấy dữ liệu hàng loạt. Khi cần học thêm, mở từng bài như độc giả và ghi lại bằng lời riêng.
 
 ## Nguyên tắc và dự án đứng sau
