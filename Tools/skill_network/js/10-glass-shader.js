@@ -168,7 +168,9 @@ void main() {
     const fail = () => { good = false; st.setPicture = () => false; st.keepOld = st.dropOld = () => {}; st.draw = st.now = () => {}; onFail(); };
     function setUp() {
       made = true;
-      gl = c && c.getContext('webgl2', { premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
+      // not under a finger: on a phone seven of these, and the picture of a card made as it opens, came on top of the
+      // network moving and held its frames up. The panes there keep their rim from the style sheet (.nogl)
+      gl = !TOUCH && c && c.getContext('webgl2', { premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
       if (!gl) { fail(); return; }
       pr = gl.createProgram();
       gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));

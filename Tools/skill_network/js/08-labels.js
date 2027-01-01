@@ -12,7 +12,8 @@
     if (s) return s;
     if (lazy) { if (sprBudget <= 0) return null; sprBudget--; } // the rest wait a frame and fade in then
     if (SPR.size > 3000) dropSprites();
-    const S = Math.max(3, Math.ceil(DPR * 2)), px = parseFloat(/([\d.]+)px/.exec(font)[1]);
+    const S = TOUCH ? 3 : Math.max(3, Math.ceil(DPR * 2)), // a phone's memory holds five hundred of them
+       px = parseFloat(/([\d.]+)px/.exec(font)[1]);
     ctx.font = font; if (HAS_LS) ctx.letterSpacing = ls + 'px';
     const tw = ctx.measureText(text).width - (HAS_LS ? ls : 0); // the spacing after the last letter is not part of it
     if (HAS_LS) ctx.letterSpacing = '0px';
@@ -60,6 +61,7 @@
   // a group name near the screen's side moves in until it shows whole, and goes out only with its cluster; hw: half its width
   const inside = (x, hw) => (W < 2 * hw ? x : x < 0 ? x + hw : x > W ? x - hw : clamp(x, hw, W - hw));
   const GLB = []; // where each group name sits on screen, for clicking it: [group, x0, y0, x1, y1]
+  const NLB = []; // and each neuron name, for a finger: [neuron, x0, y0, x1, y1]
   function drawLabels() {
     const zoom = cam.d / fitD, fade = clamp((zoom - .2) / .45, .3, 1), k8 = 1 - Math.exp(-frameDt * 8);
     const hits = (b, list) => list.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
@@ -144,10 +146,12 @@
       say(t2, G2, COUNT_C, .92 * a, lx, ly + 7, true);
     }
     const shown = new Set();
+    NLB.length = 0;
     for (const t of tags) {
       shown.add(t.i);
       const a = ease(TA, t.i, t.fits ? 1 : 0) * t.a;
       if (a < .01) continue;
+      if (a > .4) NLB.push([t.i, t.x - 4, t.y - 9, t.x + t.w + 4, t.y + 9]);
       say(nm(t.i), t.font, t.run ? TINT[t.i] : NAME_C, (t.run ? 1 : .92) * a, t.x, t.y, false, 0, crowd);
       if (t.who) say(t.who, WHO, NAME_C, .95 * a, t.x + t.nw + 8, t.y);
     }
@@ -172,6 +176,7 @@
     for (let i = 0; i < N; i++) {
       if (!want[i] && !NA[i]) continue;
       const a = ease(NA, i, want[i] && PS[i] ? 1 : 0);
+      if (a > .4 && PS[i]) NLB.push([i, PX[i] + 4, PY[i] - 9, PX[i] + LW[i] + 12, PY[i] + 9]);
       if (a > .01 && PS[i]) say(nm(i), NF, FAR_C, .9 * PF[i] * PV[i] * a, PX[i] + 8, PY[i], false, 0, true);
     }
     ctx.globalAlpha = 1;

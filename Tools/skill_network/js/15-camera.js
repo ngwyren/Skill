@@ -89,29 +89,38 @@
   // pixels: on a Retina screen a full-size canvas is about five million pixels a frame, and the glass panes blur it again.
   // In motion the softer lines do not show; 150 ms after the hand stops the next frame is sharp again. If frames are still
   // late while moving, it steps down further, to one canvas pixel per CSS pixel at the least.
-  let handAt = -1e9, quickRes = 1.5, slowN = 0, drawnAt = 0, lastIdle = 0;
+  // Under a finger it stays at one size, moving or still: a phone's screen is small enough for that, and each change of
+  // size made Safari a new canvas in the middle of a tap. Frames late for long still bring it down, to stay.
+  const RES_MIN = TOUCH ? 1.5 : 1;
+  let handAt = -1e9, quickRes = TOUCH ? 2 : 1.5, slowN = 0, drawnAt = 0, lastIdle = 0;
   const handMoving = now => handOn() || !!fly || !!zoomTo || now - handAt < 150 || wp !== 0 || Math.abs(wy) > Math.abs(SPIN) * 1.5;
-  // How fast the screen refreshes: the shortest gap between calls of late. On a faster screen than 60 Hz the network is
+  // How fast the screen refreshes: the gap a fifth of the calls of late came within. Not the shortest: after a late frame
+  // the next calls come close together, and a single short gap had a 60 Hz phone taken for a faster screen, and drawn at
+  // half its rate, for the second after a tap. On a faster screen than 60 Hz the network is
   // drawn about 60 times a second (every other refresh at 120 or 144 Hz), as Safari does on a Mac: each frame then has
   // twice the time, and the glass over the moving network is worked out half as often, so frames stop being missed.
   // Motion follows the clock, so nothing moves slower.
-  const BEATS = new Float32Array(60).fill(16.7);
+  const BEATS = new Float32Array(60).fill(16.7), BSORT = new Float32Array(60);
   let beatAt = 0, beatN = 0, beatSkip = 0;
   function frame(now) {
     const gap = now - beatAt; beatAt = now;
     if (gap > 2 && gap < 60) { BEATS[beatN] = gap; beatN = (beatN + 1) % BEATS.length; }
-    let beat = Infinity;
-    for (let k = 0; k < BEATS.length; k++) if (BEATS[k] < beat) beat = BEATS[k];
+    BSORT.set(BEATS); BSORT.sort();
+    const beat = BSORT[12];
     // refreshes per drawn frame: 1 up to about 100 Hz, 2 at 120 and 144 Hz, 3 at 165 Hz, 4 at 240 Hz
     if (++beatSkip < Math.max(1, Math.floor(1000 / beat / 60 + .25))) { requestAnimationFrame(frame); return; }
     beatSkip = 0;
     try {
       const dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now; frameDt = dt;
-      const slid = stepStage(dt), moving = stepCam(dt) || slid, busy = stepLive(dt, now), born = stepBirths(now);
+      // A late frame moves the picture on by a twentieth of a second at most, and a flight's first frame by one frame's
+      // worth, however long the card took to open just before it: the way is flown a little slower, never in leaps.
+      const dtm = fly && !fly.off ? Math.min(dt, 1 / 60) : Math.min(dt, .05);
+      if (fly) fly.off = true;
+      const slid = stepStage(dtm), moving = stepCam(dtm) || slid, busy = stepLive(dt, now), born = stepBirths(now);
       PULSE = RM || !live ? 0 : .5 - .5 * Math.cos(now * TAU / 1400); // one breath every 1.4 s
       // a card crossing to the other side of its dot, and names still fading in or out, want more frames; a redraw asked
       // for while drawing (a name lit under a still pointer) is kept for the next one
-      const quick = DPR > 1 && !RM && handMoving(now), res = quick ? Math.min(DPR, quickRes) : DPR;
+      const quick = DPR > 1 && !RM && handMoving(now), res = quick || TOUCH ? Math.min(DPR, quickRes) : DPR;
       if (res !== RES) { setRes(res); dirty = true; }
       // the slow turn alone moves a dot a fraction of a pixel a frame: 30 frames a second are enough for it
       const idle = (moving || busy) && !quick && !liveFast && !born && !dirty && !slid && !cross && !fly && !zoomTo && now - (drawnAt || lastIdle) < 1000 / 30 - 3;
@@ -121,7 +130,7 @@
         if (quick && drawnAt && now - drawnAt < 250) { // late frames while moving: one step fewer pixels (a long gap is a hidden tab, not a slow one)
           const want = 1000 / 60 * Math.max(1, Math.floor(1000 / beat / 60 + .25));
           slowN = now - drawnAt > want * 1.4 ? slowN + 1 : Math.max(0, slowN - 1);
-          if (slowN > 12 && quickRes > 1) { quickRes = Math.max(1, quickRes - .25); slowN = 0; }
+          if (slowN > 12 && quickRes > RES_MIN) { quickRes = Math.max(RES_MIN, quickRes - .25); slowN = 0; }
         }
         drawnAt = now; dirty = false; draw(now); dirty = dirty || labelsMoving;
       } else drawnAt = 0;

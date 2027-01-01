@@ -86,7 +86,7 @@
     FL = Math.max(80, Math.min(stage.r - stage.l, stage.b - stage.t) / 2) / Math.tan(FOV / 2);
     measureCard(); dirty = true;
     // setting a canvas's size clears it (to black: it has no alpha), so it is drawn again before the browser shows it
-    if (ready) { CY0 = stageY(); beatSkip = 1e9; draw(performance.now()); } else clearNet();
+    if (ready) { CY0 = stageY(); stageV = 0; beatSkip = 1e9; draw(performance.now()); } else clearNet();
   }
   function clearNet() { // the page's colour, for as long as there is no network to draw: left black, a light page opened dark
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
@@ -101,10 +101,15 @@
     const top = panelBox ? panelBox.bottom : stage.t, foot = H - cardH - 16;
     return clamp((top + foot) / 2, Math.min(top + 28, mid), mid);
   }
+  // It sets off gently and comes to rest gently (a spring with no swing in it): easing out alone, it was at its fastest
+  // in the very first frame, and the network leapt 25 px under the finger that had just tapped a skill.
+  let stageV = 0; // px a second
   function stepStage(dt) { // true while it still moves there
-    const d = stageY() - CY0;
-    if (!d) return false;
-    CY0 = RM || Math.abs(d) < .25 ? CY0 + d : CY0 + d * (1 - Math.exp(-dt * 7));
+    const to = stageY(), d = CY0 - to;
+    if (!d && !stageV) return false;
+    if (RM || (Math.abs(d) < .25 && Math.abs(stageV) < 8)) { CY0 = to; stageV = 0; return true; }
+    const k = 9, n = (stageV + k * d) * dt, e = Math.exp(-k * dt);
+    CY0 = to + (d + n) * e; stageV = (stageV - k * n) * e;
     return true;
   }
   function measureCard() { if (!card.hidden) { cardW = card.offsetWidth; cardH = card.offsetHeight; } }

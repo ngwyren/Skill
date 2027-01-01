@@ -22,10 +22,12 @@
     for (let k = 0; k < GN; k++) if (gSize[k]) jobs.push([GNAME[k], `600 10.5px ${FONT}`, GROUP_C, 1.6], [GCOUNT[k], `500 10px ${FONT}`, COUNT_C, 0]);
     for (let i = 0; i < N; i++) jobs.push([nm(i), `500 10.5px ${FONT}`, FAR_C, 0]);
     let at = 0;
-    const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 50));
+    // without requestIdleCallback (Safari), 6 ms at a time: told there was always time left, it drew all five hundred in
+    // one go, and the page stood still for as long as that took
+    const idle = window.requestIdleCallback || (f => setTimeout(() => { const t0 = performance.now(); f({ timeRemaining: () => 8 - (performance.now() - t0) }); }, 50));
     const step = dl => {
       if (gen !== warmGen) return;
-      while (at < jobs.length && dl.timeRemaining() > 2) { const j = jobs[at++]; sprite(j[0], j[1], j[2], j[3]); }
+      while (at < jobs.length && !(TOUCH && (fly || handOn())) && dl.timeRemaining() > 2) { const j = jobs[at++]; sprite(j[0], j[1], j[2], j[3]); }
       if (at < jobs.length) idle(step);
     };
     idle(step);

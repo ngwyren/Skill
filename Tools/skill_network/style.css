@@ -210,10 +210,11 @@
     0 16px 34px -18px rgba(var(--tone), .45), 0 8px 28px -10px rgba(17, 20, 24, .14); }
   /* the moving light in a glass pane's rim (makeRim, in the script), under the pane's contents */
   .rimgl { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; }
-  /* where WebGL is missing, a still glow stands in for the moving light */
+  /* where WebGL is missing, or a finger drives the page, a still glow stands in for the moving light: in the colour of the
+     session using the skill (--glow), pale blue with none */
   .nogl > .rimgl { display: none; }
-  .card.nogl::after { background: linear-gradient(200deg, rgba(var(--tone), 0) 30%, rgba(var(--tone), .6) 75%, rgba(var(--tone), .95)); }
-  .card.nogl { box-shadow: inset 0 -12px 22px -14px rgba(var(--tone), .75), inset 0 1px 0 rgba(255, 255, 255, .95),
+  .card.nogl::after { background: linear-gradient(200deg, rgba(var(--glow, var(--rim-rgb)), 0) 30%, rgba(var(--glow, var(--rim-rgb)), .6) 75%, rgba(var(--glow, var(--rim-rgb)), .95)); }
+  .card.nogl { box-shadow: inset 0 -12px 22px -14px rgba(var(--glow, var(--rim-rgb)), .75), inset 0 1px 0 rgba(255, 255, 255, .95),
     0 8px 28px -10px rgba(17, 20, 24, .14); }
   /* while the card comes or goes, the GPU draws a picture of its contents coming into focus or going out of it (see the
      wave below); the page's own copy waits unseen until the picture is sharp, then takes over */
@@ -300,9 +301,9 @@
   :root[data-theme="dark"] .card.glass { background: linear-gradient(180deg, rgba(34, 37, 43, .64), rgba(20, 22, 26, .52));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18),
       0 16px 34px -18px rgba(var(--tone), .5), 0 8px 28px -10px rgba(0, 0, 0, .6); }
-  :root[data-theme="dark"] .card.nogl { box-shadow: inset 0 -12px 22px -14px rgba(var(--tone), .75), inset 0 1px 0 rgba(255, 255, 255, .14),
+  :root[data-theme="dark"] .card.nogl { box-shadow: inset 0 -12px 22px -14px rgba(var(--glow, var(--rim-rgb)), .75), inset 0 1px 0 rgba(255, 255, 255, .14),
     0 8px 28px -10px rgba(0, 0, 0, .6); }
-  :root[data-theme="dark"] .card.nogl::after { background: linear-gradient(200deg, rgba(var(--tone), 0) 30%, rgba(var(--tone), .6) 75%, rgba(var(--tone), .95)); }
+  :root[data-theme="dark"] .card.nogl::after { background: linear-gradient(200deg, rgba(var(--glow, var(--rim-rgb)), 0) 30%, rgba(var(--glow, var(--rim-rgb)), .6) 75%, rgba(var(--glow, var(--rim-rgb)), .95)); }
   @media (prefers-reduced-motion: reduce) { .theme svg, .sessions, .sx-fold svg, .field::after, .field-ring { transition: none; } }
   .instant, .instant * { transition: none !important; } /* set for a moment, to put something in place without moving it */
   /* corners that bend in gradually, as on an iPhone: the curve tightens from nothing instead of jumping to a circle's, as a
@@ -335,5 +336,7 @@
   :root[data-touch] .rel .chip { height: 32px; line-height: 30px; }
   :root[data-touch] .btn { height: 40px; }
   :root[data-touch] .results li { min-height: 42px; }
-  /* and less see-through, where a list or a card lies over another pane or the network: Safari let their text show through */
-  :root[data-touch] .results.glass, :root[data-touch] .card.glass { background: var(--surface); }
+  /* and nearly solid, with nothing behind them blurred: a phone worked the blur out again for every frame the network
+     moved under it, and Safari let the text of one pane show through another */
+  :root[data-touch] .glass.glass { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root[data-touch] .glass.nogl:not(.card)::after { background: linear-gradient(160deg, rgba(var(--rim-rgb), .55), rgba(var(--rim-rgb), .16) 35%, rgba(var(--rim-rgb), .1) 65%, rgba(var(--rim-rgb), .4)); }

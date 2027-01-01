@@ -22,7 +22,7 @@
   // green up and down); it is drawn again whenever the panel changes size. Only Chromium can bend what lies behind an
   // element; elsewhere the panels keep the plain blur.
   const LENS_K = 4; // how strong the bend is: the edge magnifies up to about 4 times; past 5.2 it would fold
-  const LENS_OK = !!window.chrome && CSS.supports('backdrop-filter', 'url(#a) blur(1px)');
+  const LENS_OK = !TOUCH && !!window.chrome && CSS.supports('backdrop-filter', 'url(#a) blur(1px)');
   // A map is worked out only along the edges (the middle moves nothing), once for each size, and turned into an image
   // off the main thread: made all at once as a panel opened, it held up the opening's first frames.
   const LENS_MAPS = new Map(), LE = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;

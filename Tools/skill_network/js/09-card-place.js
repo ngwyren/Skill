@@ -59,5 +59,6 @@
   function setTone(i) {
     const t = toneOf(i).split(',').join(', ');
     card.style.setProperty('--tone', t); lead.style.setProperty('--tone', t);
+    if (RUN[i]) card.style.setProperty('--glow', t); else card.style.removeProperty('--glow');
     rim.tone = RUN[i] ? TINT[i].split(',').map(v => v / 255) : rimTone(); rim.gain = RUN[i] >= 1 ? 1 : .55; // no session's, or kept from earlier: softer
   }

@@ -18,6 +18,24 @@
     }
     return -1;
   }
+  // What a finger means, which covers what it taps: the dot right under it, or else a skill's name, a group's name, the
+  // nearest dot within a fingertip. [group, neuron], -1 for none
+  function pickTouch(mx, my) {
+    const nearest = reach => {
+      let best = -1, bd = reach * reach;
+      for (let i = 0; i < N; i++) {
+        if (!PS[i] || PV[i] < .3 || GROW[i] < .3) continue;
+        const dx = PX[i] - mx, dy = PY[i] - my, d2 = dx * dx + dy * dy;
+        if (d2 < bd) { bd = d2; best = i; }
+      }
+      return best;
+    };
+    let i = pick(mx, my);
+    if (i < 0) { const b = NLB.find(b => mx >= b[1] && mx <= b[3] && my >= b[2] && my <= b[4]); if (b) i = b[0]; }
+    if (i >= 0) return [-1, i];
+    const g = pickGroup(mx, my);
+    return g >= 0 ? [g, -1] : [-1, nearest(22)];
+  }
   function under(i, mx, my, k = 1) { // whether neuron i is under the pointer, within k times its reach
     if (i < 0 || !PS[i] || PV[i] < .3 || GROW[i] < .3) return false;
     const r = Math.max(10, SZ[i] * .42) * k, dx = PX[i] - mx, dy = PY[i] - my;
@@ -77,7 +95,8 @@
     }
     const right = e.pointerType === 'mouse' && e.button === 2;
     // a press alone stops nothing: the turn and any flight go on until the pointer actually moves
-    drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), moved: false, right, pan: right || (!e.ctrlKey && (e.shiftKey !== slides(e))), zoom: !right && e.ctrlKey, shift: e.shiftKey,
+    // a finger's target is what lay under it as it came down: by the time it lifts the network has moved on
+    drag = { hit: e.pointerType === 'touch' ? pickTouch(e.clientX, e.clientY) : null, slop: e.pointerType === 'touch' ? 10 : 4, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), moved: false, right, pan: right || (!e.ctrlKey && (e.shiftKey !== slides(e))), zoom: !right && e.ctrlKey, shift: e.shiftKey,
       mid: e.pointerType === 'mouse' && e.button === 1 };
     // with a mouse the left button or, as in Blender, the middle one turns, with Shift it slides, with Ctrl it zooms; a left press let go unmoved is a click.
     // The right button held and dragged slides it too, with a mouse or a touchpad.
@@ -99,11 +118,12 @@
     }
     if (!drag) { hover(e.clientX, e.clientY); return; }
     const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
-    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4) { // the hand takes over
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > drag.slop) { // the hand takes over; a finger rolls a few pixels as it taps
       drag.moved = true; cv.classList.add('drag'); hideTip();
       if (drag.mid && NAV !== 'mouse') setNav('mouse'); // a middle button held and dragged: a mouse
       if (drag.pan || drag.zoom) { fly = null; zoomTo = null; } else freePitch(); // a flight keeps closing in while you turn
       wy = wp = 0;
+      if (drag.slop > 4) { drag.lx = e.clientX; drag.ly = e.clientY; drag.t = performance.now(); return; } // from here on, without a leap over those pixels
     }
     if (!drag.moved) return;
     const now = performance.now(), dtm = Math.max(8, now - drag.t) / 1000;
@@ -137,9 +157,14 @@
       }
       if (d.zoom || (d.pan && d.shift)) return; // a press held with Shift or Ctrl and let go unmoved does nothing; a bare tap is a click
       const now = performance.now(), again = now - tap.t < 450 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 14;
-      tap = again ? { t: 0, x: 0, y: 0 } : { t: now, x: e.clientX, y: e.clientY };
-      if (again) { resetView(); return; } // a double click or double tap, anywhere: back to the starting view
-      const g = pickGroup(e.clientX, e.clientY), i = g >= 0 ? -1 : pick(e.clientX, e.clientY);
+      let g, i;
+      if (d.hit) [g, i] = d.hit; else { g = pickGroup(e.clientX, e.clientY); i = g >= 0 ? -1 : pick(e.clientX, e.clientY); }
+      // a double click anywhere, or a double tap on an empty spot: back to the starting view. A finger that taps a skill
+      // twice, to be sure, wants the skill: that had thrown the view back to the start
+      const onIt = d.hit && (g >= 0 || i >= 0 || tap.on);
+      tap = again && !onIt ? { t: 0, x: 0, y: 0 } : { t: now, x: e.clientX, y: e.clientY, on: !!d.hit && (g >= 0 || i >= 0) };
+      if (again && onIt) return; // the first tap did it
+      if (again) { resetView(); return; }
       if (g >= 0) setFocusGroup(focusGroup === g ? -1 : g, focusGroup !== g); // a group name: that group alone, or all again
       else if (i >= 0) { setFocusGroup(-1, false); select(i, true); } // a click flies in to the neuron
       else if (sel >= 0) select(-1); else setFocusGroup(-1, false);

@@ -53,7 +53,7 @@
     freshT = setTimeout(() => {
       const go = () => {
         freshT = 0;
-        if (card.hidden || card.classList.contains('revealing') || snapFor === cardGen()) return;
+        if (card.hidden || !rim.ok || card.classList.contains('revealing') || snapFor === cardGen()) return; // no GPU: nothing would show it
         snapCard().then(s => { if (s && !card.hidden && !card.classList.contains('revealing')) rim.setPicture(s); });
       };
       if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 700 }); else go();
