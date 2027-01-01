@@ -178,7 +178,7 @@ def group_of(name, commit):
         return 'Web Design'
     if name in ('blender-anything', 'cinematic-blender-shots'):  # from other repos than the rest of the group, but the same subject
         return 'Blender'
-    if name == 'motion-curves':  # written for this repo, by name for the same reason
+    if name in ('motion-curves', 'ae-motion-tools'):  # written for this repo, by name for the same reason
         return 'Custom'
     c = commit or ''
     if c.startswith('5903c7f'):

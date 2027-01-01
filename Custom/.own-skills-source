@@ -5,3 +5,7 @@ based on: Ariakit's public UI design posts on Instagram (@ariakitjs, Nov 2026); 
 written: 2026-12-30, for this repo (not copied from another repo)
 skills: motion-curves
 based on: general knowledge of cubic Bezier easing and After Effects' own scripting model; the wording, scripts and curve table are original, with no code or presets from any plugin
+
+written: 2027-01-02, for this repo (not copied from another repo)
+skills: ae-motion-tools
+based on: the 20 curve values of Workbench's free Flow Library (Joe Clay, 2017, https://workbench.tv/freebies/2017-01-03_FlowLibrary/) and the public guide to Motion Tools Pro by Motion Design School; the wording and the script are original, with no code from either plugin

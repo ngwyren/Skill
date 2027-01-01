@@ -10,7 +10,7 @@ Skills from [affaan-m/ECC](https://github.com/affaan-m/ECC), [arjun988/blender-s
 
 **Blender Anything** (`blender-anything`): rebuilds a real place in Blender from a phone video, at real size. It solves the camera from marked points, measures the scene, builds it, matches the light and compares the renders with the video, and it labels every object as measured, estimated or guessed. Needs Blender 5, FFmpeg (with ffprobe) and Python 3.10 or newer; see `.blender-anything-source`.
 
-Own skills, written for this repo: `nested-radius`, `scrollable-tabs`, `folder-tabs`, `app-shell`, `pill-buttons` (UI details based on Ariakit's public design posts) and `motion-curves` (easing curves, carried between After Effects, the web, Remotion, Lottie and Blender); see `.own-skills-source`.
+Own skills, written for this repo: `nested-radius`, `scrollable-tabs`, `folder-tabs`, `app-shell`, `pill-buttons` (UI details based on Ariakit's public design posts), `motion-curves` (easing curves, carried between After Effects, the web, Remotion, Lottie and Blender) and `ae-motion-tools` (the Flow curves and Motion Tools Pro buttons in After Effects, and a script that does the same jobs); see `.own-skills-source`.
 
 ## How the folder is laid out
 
