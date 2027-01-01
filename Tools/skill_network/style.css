@@ -142,6 +142,7 @@
   .sx-note { flex: none; padding: 8px 8px 4px; font-size: 11.5px; color: var(--ink-3); text-wrap: pretty; }
   .sx-note:empty { display: none; }
   .sx-note a { color: var(--ink); }
+  .sx-note .link { margin-top: 2px; font-size: 11.5px; }
   .cmd { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; padding: 8px 8px 8px 10px; border-radius: 8px; background: var(--wash); }
   .cmd code { flex: 1; min-width: 0; font: 11px/1.55 var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
   .copy { position: relative; flex: none; min-width: 60px; height: 24px; padding: 0 9px; border-radius: 6px; border: 1px solid var(--line);
@@ -180,7 +181,7 @@
   .results li.kept .n::before { content: ""; display: inline-block; box-sizing: border-box; width: 6px; height: 6px; margin: 0 7px 1px 0;
     border-radius: 50%; border: 1.5px solid var(--run); }
   .results mark { background: none; color: var(--ink); font-weight: 600; }
-  .results .g { flex: 0 1 auto; min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; color: var(--ink-3); }
+  .results .g { flex: 0 1 auto; min-width: 0; max-width: 54%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; color: var(--ink-3); }
   .results .empty { cursor: default; color: var(--ink-3); }
 
   /* one group shown on its own */
@@ -322,5 +323,13 @@
     .search { left: 12px; right: 60px; top: 12px; width: auto; }
     .sessions { left: 12px; right: 12px; top: 62px; width: auto; max-height: calc(100dvh - 74px); }
     .sx-list { max-height: 22vh; } /* on a phone it spans the screen, so it leaves the network room below it */
-    .card { width: min(324px, calc(100vw - 24px)); }
+    .card { width: min(420px, calc(100vw - 24px)); }
   }
+  /* under a finger: targets a finger's size, no hint for a key a phone hasn't got, and the search at 16px, below which an
+     iPhone zooms the page in as it takes the focus and leaves it so */
+  :root[data-touch] .field input { font-size: 16px; }
+  :root[data-touch] .field .key { display: none; }
+  :root[data-touch] .rel .chips { gap: 8px; }
+  :root[data-touch] .rel .chip { height: 32px; line-height: 30px; }
+  :root[data-touch] .btn { height: 40px; }
+  :root[data-touch] .results li { min-height: 42px; }

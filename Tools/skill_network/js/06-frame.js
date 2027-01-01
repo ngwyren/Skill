@@ -65,8 +65,7 @@
   }
   function draw(now) {
     setView();
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-    ctx.fillStyle = `rgb(${BG})`; ctx.fillRect(0, 0, cv.width, cv.height); // an opaque canvas: nothing under it to blend
+    clearNet();
     ctx.setTransform(RES, 0, 0, RES, 0, 0);
     for (let i = 0; i < N; i++) {
       if (proj(X[i], Y[i], Z[i], P4)) { PX[i] = P4[0]; PY[i] = P4[1]; PS[i] = P4[2]; PF[i] = P4[3]; PV[i] = nearFade(FL / P4[2]); }

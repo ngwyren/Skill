@@ -7,7 +7,7 @@
   let PULSE = 0; // 0 to 1 and back: how far out the ring of a running skill is this frame
   let sel = -1, hov = -1, hovGroup = -1, focusGroup = -1, nbr = new Set(), live = !RM;
   let dirty = true, ready = false, cardW = 304, cardH = 180;
-  const sky = $('sky'), cv = $('net'), ctx = cv.getContext('2d', { alpha: false }), card = $('card'), tip = $('tip'), lead = $('lead');
+  const cv = $('net'), ctx = cv.getContext('2d', { alpha: false }), card = $('card'), tip = $('tip'), lead = $('lead');
   const onGrid = v => { const d = devicePixelRatio || 1; return Math.round(v * d) / d; }; // to the nearest device pixel
   const boxOf = new WeakMap(); // exact border-box sizes, see snapChip
 

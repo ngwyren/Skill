@@ -39,7 +39,7 @@
     if (!v) { hitTotal = 0; return []; }
     const out = [];
     for (let k = 0; k < GN; k++) {
-      const at = spaced(glabel(k)).indexOf(v);
+      const at = plain(glabel(k)).indexOf(plain(v));
       if (gSize[k] && at >= 0) out.push({ g: k, rank: at ? 3 : 1, at, name: glabel(k) });
     }
     for (let i = 0; i < N; i++) {
@@ -47,6 +47,15 @@
       if (at >= 0) out.push({ i, rank: n.length === v.length ? 0 : at ? 2 : 1, at, name: n });
       else if (v.length > 2 && descs[i][1].includes(bare)) { // the words just as typed come first
         out.push({ i, rank: descs[i][0].includes(typed) ? 4 : 5, at: -1, name: n });
+      }
+    }
+    const words = bare.split(/\s+/);
+    if (words.length > 1 && !out.some(h => h.i !== undefined)) { // no skill with the words as typed: then what has each of them, in any order
+      const res = words.map(w => new RegExp('(^|[^a-z0-9])' + w.replace(/[^a-z0-9]/g, '\\$&'))), all = s => res.every(r => r.test(s));
+      for (let k = 0; k < GN; k++) if (gSize[k] && all(plain(glabel(k))) && !out.some(h => h.g === k)) out.push({ g: k, rank: 1, at: -1, name: glabel(k) });
+      for (let i = 0; i < N; i++) {
+        const n = plain(nm(i)), named = all(n);
+        if (named || all(n + '\n' + descs[i][1])) out.push({ i, rank: named ? 4 : 5, at: -1, name: nm(i), named });
       }
     }
     out.sort((a, b) => a.rank - b.rank || (b.g !== undefined) - (a.g !== undefined) || a.name.length - b.name.length || a.name.localeCompare(b.name));
@@ -58,7 +67,7 @@
     if (open || !resOpen) renderHits(); // a list on its way out keeps what it showed, and takes that with it
     showResults(open);
     markHit();
-    setText($('hitSay'), open ? (hitTotal ? `${hitTotal} ${hitTotal === 1 ? 'match' : 'matches'}` : 'No skill or group matches') : '');
+    setText($('hitSay'), open ? (hitTotal ? `${hitTotal} kết quả` : 'Không có skill hay nhóm nào khớp') : '');
   }
   function renderHits() {
     res.replaceChildren();
@@ -69,13 +78,13 @@
       else name.textContent = h.name;
       if (h.i !== undefined && RUN[h.i]) { li.classList.add(RUN[h.i] >= 1 ? 'on' : 'kept'); setRun(li, TINT[h.i]); }
       li.title = h.name;
-      li.append(name, el('span', 'g', h.g !== undefined ? `Group · ${plural(gSize[h.g])}` : glabel(gp(h.i)) + (h.at < 0 ? ' · in description' : '')));
+      li.append(name, el('span', 'g', h.g !== undefined ? `Nhóm · ${GCOUNT[h.g]}` : glabel(gp(h.i)) + (h.at < 0 && !h.named ? ' · mô tả' : '')));
       li.addEventListener('pointerdown', e => { e.preventDefault(); pickHit(n); });
       li.addEventListener('pointermove', () => { if (hitAt !== n) { hitAt = n; markHit(); } });
       res.append(li);
     });
-    const note = !hits.length ? 'No skill or group matches – try a shorter word'
-      : hitTotal > hits.length ? `${hitTotal - hits.length} more – keep typing to narrow` : '';
+    const note = !hits.length ? 'Không thấy skill hay nhóm nào. Thử từ ngắn hơn.'
+      : hitTotal > hits.length ? `Còn ${hitTotal - hits.length} kết quả, gõ thêm để thu hẹp` : '';
     if (note) { const li = el('li', 'empty', note); li.setAttribute('role', 'option'); li.setAttribute('aria-disabled', 'true'); res.append(li); }
   }
   function showResults(open) { // the list comes and goes as a skill card does; without the GPU it unfolds from under the bar

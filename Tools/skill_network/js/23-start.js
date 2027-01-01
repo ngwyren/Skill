@@ -19,7 +19,7 @@
   let warmGen = 0;
   function warmText() {
     const gen = ++warmGen, jobs = [];
-    for (let k = 0; k < GN; k++) if (gSize[k]) jobs.push([glabel(k).toUpperCase(), `600 10.5px ${FONT}`, GROUP_C, 1.6], [plural(gSize[k]), `500 10px ${FONT}`, COUNT_C, 0]);
+    for (let k = 0; k < GN; k++) if (gSize[k]) jobs.push([GNAME[k], `600 10.5px ${FONT}`, GROUP_C, 1.6], [GCOUNT[k], `500 10px ${FONT}`, COUNT_C, 0]);
     for (let i = 0; i < N; i++) jobs.push([nm(i), `500 10.5px ${FONT}`, FAR_C, 0]);
     let at = 0;
     const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 50));
@@ -51,16 +51,16 @@
       ready = true;
       $('status').hidden = true; // kept, to say so if something fails later
       connect();
-      setInterval(() => { if (!$('sessions').contains(document.activeElement)) renderSessions(); }, 15000); // "3 min" moves on
+      setInterval(() => { if (!$('sessions').contains(document.activeElement)) renderSessions(); }, 15000); // "3 phút" moves on
       if (/^https?:$/.test(location.protocol) && !D.site) {
         setInterval(watchFeed, 10000);
         document.addEventListener('visibilitychange', () => { if (!document.hidden && feed !== 'on') { tries = 1; connect(); } });
       }
-      requestAnimationFrame(t => { last = t; frame(t); });
+      requestAnimationFrame(t => { last = t; frame(t); setTimeout(startRims); });
       warmText();
     } catch (err) {
       console.error('skill-net: could not build the network', err);
-      showStatus('Could not build the network. Reload the page; the details are in the browser console.');
+      showStatus('Không dựng được mạng. Hãy tải lại trang; chi tiết nằm trong console của trình duyệt.');
     }
   }
   resize();

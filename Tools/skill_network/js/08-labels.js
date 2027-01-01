@@ -57,6 +57,8 @@
   const TA = new Float32Array(N), TON = new Uint8Array(N); // the same for the names of skills in use, and which of them have room
   const CROWD = 24, CROWD_MAX = 60; // past CROWD names at once they stay by their own dots, and only those with room show
   let labelsMoving = false;
+  // a group name near the screen's side moves in until it shows whole, and goes out only with its cluster; hw: half its width
+  const inside = (x, hw) => (W < 2 * hw ? x : x < 0 ? x + hw : x > W ? x - hw : clamp(x, hw, W - hw));
   const GLB = []; // where each group name sits on screen, for clicking it: [group, x0, y0, x1, y1]
   function drawLabels() {
     const zoom = cam.d / fitD, fade = clamp((zoom - .2) / .45, .3, 1), k8 = 1 - Math.exp(-frameDt * 8);
@@ -79,23 +81,24 @@
       if (i === sel || !PS[i] || PV[i] < .3 || PX[i] < -50 || PX[i] > W + 50 || PY[i] < -20 || PY[i] > H + 20) continue;
       const busy = ACT[i] > .5, born = !busy && FRESH[i] > .02, run = busy || born;
       const font = `${run ? 600 : 500} ${run ? 12 : 11}px ${FONT}`;
-      const nw = textW(nm(i), font), who = crowd ? '' : busy && runBy.has(i) ? runBy.get(i).join(', ') : born ? 'new' : '';
+      const nw = textW(nm(i), font), who = crowd ? '' : busy && runBy.has(i) ? runBy.get(i).join(', ') : born ? 'mới' : '';
       const ww = who ? textW(who, WHO) + 8 : 0;
       tags.push({ i, x: PX[i] + 11, y: PY[i], w: nw + ww, nw, font, run, who, a: born ? FRESH[i] : 1 });
     }
     const G1 = `600 10.5px ${FONT}`, G2 = `500 10px ${FONT}`, grps = [];
     for (let k = 0; k < GN; k++) { // where the group names go, just above their cluster
       if (!gSize[k] || !proj(GC[k * 3], GC[k * 3 + 1], GC[k * 3 + 2], P4)) { GA[k] = 0; continue; }
-      const lx = P4[0], ly = P4[1] - GR[k] * P4[2] * .9 - 18;
-      if (lx < -220 || lx > W + 220 || ly < -40 || ly > H + 40) { GA[k] = 0; continue; }
-      const t1 = glabel(k).toUpperCase(), t2 = plural(gSize[k]), w = Math.max(textW(t1, G1, 1.6), textW(t2, G2));
+      const ly = P4[1] - GR[k] * P4[2] * .9 - 18;
+      if (P4[0] < -220 || P4[0] > W + 220 || ly < -40 || ly > H + 40) { GA[k] = 0; continue; }
+      const t1 = GNAME[k], t2 = GCOUNT[k], w = Math.max(textW(t1, G1, 1.6), textW(t2, G2)), lx = inside(P4[0], w / 2 + 10);
       grps.push({ k, lx, ly, t1, t2, f: P4[3], box: [lx - w / 2 - 3, ly - 15, lx + w / 2 + 3, ly + 14] });
     }
     // no two names in use are ever drawn over each other: one that finds no room fades out, and hovering its dot still names it
     const spot = t => [t.x - 2, t.y - 8, t.x + t.w + 2, t.y + 8];
+    if (sel >= 0 && PS[sel]) { const r = coreR(sel, PS[sel]) * 1.5 + 4; boxes.push([PX[sel] - r, PY[sel] - r, PX[sel] + r, PY[sel] + r]); } // nor over the dot picked
     if (crowd) { // the names already up keep their place, then those in use, then the nearest; the group names go first
       tags.sort((p, q) => TON[q.i] - TON[p.i] || q.run - p.run || PS[q.i] - PS[p.i]);
-      const taken = grps.map(g => g.box);
+      const taken = grps.map(g => g.box).concat(boxes);
       for (const t of tags) {
         const b = spot(t);
         t.fits = boxes.length < CROWD_MAX && !hits(b, taken);
@@ -122,8 +125,8 @@
     const taken2 = []; // where the group names already placed this frame sit
     for (const { k, lx: lx0, ly: ly0, t1, t2, f, box: box0 } of grps) { // the group names; a click on one shows just that group
       const lit = k === hovGroup || k === focusGroup;
-      let up = 0, side = 0; // a name in use over the group name: the group name steps into the nearest room rather than fading under it
-      if (hits(box0, boxes)) {
+      let up = 0, side = 0; // a name in use, or another group's, over the group name: it steps into the nearest room rather than lying under it
+      if (hits(box0, boxes) || hits(box0, taken2)) {
         const room = ROOM.find(([u, x]) => !hits(lift(box0, u, x), boxes) && !hits(lift(box0, u, x), taken2));
         if (room) [up, side] = room; // no room near: it stays and steps back
       }

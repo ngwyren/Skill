@@ -3,15 +3,15 @@
   function applyTheme(dark) {
     const was = RUNC;
     DARK = dark; document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    palette(); shades(); dropSprites(); paintSky();
+    palette(); shades(); dropSprites();
     for (let i = 0; i < N; i++) if (TINT[i] === was) TINT[i] = RUNC; // what showed in the old ink takes the new one
     for (const m of impulses) if (m.c === was) m.c = RUNC;
     const v = glassFx(); for (const f of lensFx) f(v);
-    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.setAttribute('aria-pressed', String(dark)); $('themeColor').content = dark ? '#0e1013' : '#ffffff'; // and a phone browser's own bars
     if (sel >= 0) { setTone(sel); renderRel(sel); renderRun(sel); rim.draw(); staleCard(); }
     for (const r of paneRims) { r.tone = inkTone(); r.draw(); }
     shownKey = ''; renderSessions(true);
-    dirty = true; if (ready) draw(performance.now()); // the new colours are in place for the reveal's first frame
+    dirty = true; if (ready) draw(performance.now()); else clearNet(); // the new colours are in place for the reveal's first frame
     if (ready) warmText(); // the names' images again, in the new colours
     // panes on their way in show a picture of their contents: one in the new colours
     sxPop.retheme(); resPop.refresh(); fcPop.refresh(); tipPop.refresh();

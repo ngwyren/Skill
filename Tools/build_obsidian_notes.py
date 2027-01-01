@@ -10,7 +10,7 @@ What it writes:
   one cluster per group (the page put together from Tools/skill_network/ and filled with the data), linked from the index note and opened in a
   browser. Clicking a skill there opens its card. Served by Tools/skill_live.py, the page also follows
   the Claude Code sessions on this machine: skills they are using turn black, the rest stay grey. The page is in
-  English; an opened skill's description shows in Vietnamese, from Tools/skills_vi.json.
+  Vietnamese, skill names as they are; the descriptions' translations are in Tools/skills_vi.json.
 - The Graph view look in <vault>/.obsidian/graph.json and the CSS snippet <vault>/.obsidian/snippets/skill-graph.css
   (switched on in appearance.json): black sky, electric-blue links, blue skill nodes and white group notes.
   --group-colours gives each group its own colour instead.
@@ -31,6 +31,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import urllib.parse
@@ -48,6 +49,40 @@ PAGE_URL = 'file:///' + urllib.parse.quote(os.path.abspath(PAGE).replace(os.sep,
 TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skill_network')  # the network page's sources
 
 
+def lighter(name, text):
+    """A source without its comments, which are for whoever reads it here: they were a fifth of the page's own code, and
+    the style sheet goes into every picture the page takes of a pane. Only what is surely a comment goes: in a script, a
+    whole line, or the end of one after code with every quote closed and none in the comment itself."""
+    if name.endswith('.css'):
+        text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+    elif name.endswith('.js'):
+        def end(m):
+            code, note = m.group(1), m.group(2)
+            closed = all(code.count(q) % 2 == 0 for q in '\'"`')
+            return code if closed and not re.search(r'[\'"`]', note) else m.group(0)
+        text = re.sub(r'^[ \t]*//.*\n', '', text, flags=re.M)
+        text = re.sub(r'^(.*?\S)[ \t]+(// .*)$', end, text, flags=re.M)
+    elif name.endswith('.html'):
+        text = re.sub(r'<!--.*?-->\n?', '', text, flags=re.S)
+    return re.sub(r'[ \t]+$', '', re.sub(r'\n{2,}', '\n', text), flags=re.M)
+
+
+def bake(nodes, links, groups):
+    """Where each skill sits in the network, worked out now by the page's own layout (Tools/skill_network/bake.mjs) so a
+    first visit need not; None without Node, and then the page does it itself."""
+    node = shutil.which('node')
+    if not node:
+        return None
+    try:
+        r = subprocess.run([node, os.path.join(TEMPLATE, 'bake.mjs')], capture_output=True, text=True, timeout=60, check=True,
+                           input=json.dumps({'gi': [n[1] for n in nodes], 'links': [k[:3] for k in links], 'groups': groups}))
+        at = json.loads(r.stdout)
+        return at if len(at) == 3 * len(nodes) else None
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        warn.append(f'the network was not laid out ahead ({e}): the page does it on the first visit')
+        return None
+
+
 def assemble(src):
     """The network page from its sources: page.html, with each line `/*@include <file>*/` replaced by that file, and
     `/*@include <dir>/*/` by every file in it, in the order of their names (js/01-core.js, js/02-data.js, …).
@@ -56,7 +91,7 @@ def assemble(src):
         path = os.path.join(src, rel)
         if rel.endswith('/'):
             return ''.join(read(rel + n) for n in sorted(os.listdir(path)) if not n.startswith('.'))
-        return open(path, encoding='utf-8').read()
+        return lighter(rel, open(path, encoding='utf-8').read())
     shell = os.path.join(src, 'page.html')
     if not os.path.exists(shell):
         return ''
@@ -119,8 +154,8 @@ GROUPS = [
 ]
 # Colours: a palette checked for colour-blind and normal-vision separation on the dark background, in a fixed order.
 G = {g[0]: dict(slug=g[1], color=g[2], url=g[3], label=g[4], desc=g[5]) for g in GROUPS}
-# The network page is in English: there the two groups with Vietnamese names get English ones (the notes keep theirs).
-PAGE_NAME = {'Custom': ('Custom', 'written for this repo'), 'Khác': ('Other', 'not sorted into a group yet')}
+# A group whose name or source reads differently on the network page: {group: (name, source)}.
+PAGE_NAME = {}
 
 CAVEMAN = set('caveman ultracave megacave caveman-help caveman-commit caveman-review caveman-explore '
               'investigate-first surgical-patch safe-refactor lean-build migration verify-and-stop'.split())
@@ -445,7 +480,7 @@ root = ['---', 'tags:', '  - nhom-skill', '---', '# Tất cả skill', '',
         f'- **Mạng nơ-ron skill 3D:** [mở skill-network.html]({PAGE_URL}) (mở bằng trình duyệt). Mỗi skill là một nơ-ron, '
         'skill cùng nhóm tụ thành một cụm, đường mảnh nối các skill gần nghĩa. Mạng luôn tự quay chậm; trên touchpad vuốt hai ngón để xoay, kéo '
         'ba ngón để di chuyển, chụm hai ngón để phóng to (chuột: kéo nút giữa để xoay, cuộn để phóng to), bấm một nơ-ron để bay tới gần, đọc mô tả tiếng Việt của nó và mở lại ghi chú ở đây; bấm tên một nhóm '
-        'để chỉ xem nhóm đó. Chữ trên trang là tiếng Anh, riêng mô tả skill là tiếng Việt.',
+        'để chỉ xem nhóm đó. Trang dùng tiếng Việt, tên skill giữ nguyên.',
         f'- **Theo dõi các phiên Claude:** khi server `Tools/skill_live.py` chạy, trang ở [{LIVE_URL}]({LIVE_URL}) cho thấy '
         'phiên nào đang làm việc: skill mà một phiên đang dùng có màu đen, skill không chạy màu xám. Mở trang từ file cũng '
         f'tự chuyển sang đó. Bật server: `{LIVE_CMD}`',
@@ -475,7 +510,7 @@ for i in range(N):
         if (a, b) not in pairs:
             shared = vecs[a].keys() & vecs[b].keys()
             sim = sum(vecs[a][t] ** 2 for t in shared) / (norms[a] * norms[b])
-            pairs[a, b] = [a, b, round(100 * sim), ', '.join(sorted(shared, key=lambda t: (-idf[t], t))[:3])]
+            pairs[a, b] = [a, b, round(100 * sim)]
 # Vietnamese descriptions, kept in Tools/skills_vi.json as {skill: {"en": key of the English it was made from, "vi": text}}.
 # One made from an older English description is left out until it is redone, and the page shows the English.
 VI_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skills_vi.json')
@@ -511,6 +546,7 @@ net = {'repo': web_repo() if SITE else REPO_URL,
        'nodes': [[s['name'], gi[s['group']], s['desc'], vi.get(s['name'], '')] for s in skills],
        'dirs': [s['rel'].rsplit('/', 1)[0] if '/' in s['rel'] else '' for s in skills],  # the group folder each one sits in
        'links': sorted(pairs.values())}
+net['at'] = bake(net['nodes'], net['links'], len(order))
 SLOT = '/*__SKILL_DATA__*/null'
 page = assemble(TEMPLATE)
 # a stamp of this build: a page that Tools/skill_live.py serves reloads itself when the stamp changes

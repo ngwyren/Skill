@@ -7,9 +7,9 @@
   const deg = adj.map(a => a.length);
   const gSize = new Array(GN).fill(0);
   for (let i = 0; i < N; i++) gSize[gp(i)]++;
-  const bySize = [...gSize.keys()].sort((a, b) => gSize[b] - gSize[a]);
-  const glabel = k => groups[k].label || groups[k].name; // the page's English name; the Obsidian notes keep their own
-  const plural = n => `${fmt(n)} ${n === 1 ? 'skill' : 'skills'}`;
+  const glabel = k => groups[k].label || groups[k].name; // its name on the page, where that is not its own name
+  const plural = n => `${fmt(n)} skill`; // the same for one or many in Vietnamese
+  const GNAME = groups.map((_, k) => glabel(k).toUpperCase()), GCOUNT = gSize.map(plural); // as drawn over each cluster
   // The colours that change with the theme. The dark theme swaps light and ink; each session keeps its colour.
   let DARK = document.documentElement.dataset.theme === 'dark';
   let MONO, RUNC, GREY, BG, NAME_C, GROUP_C, COUNT_C, FAR_C, HOT_C;
@@ -28,17 +28,9 @@
     const L = lum(c), dark = (L + .05) / .0566 > 1.05 / (L + .05); // .0566: the luminance of #111418, plus .05
     el.style.setProperty('--run', `rgb(${c})`); el.style.setProperty('--run-ink', dark ? '#111418' : '#fff');
   }
-  const mix =(a, b, t) => a.split(',').map((v, k) => Math.round(+v + (+b.split(',')[k] - v) * t)).join(',');
+  const mix = (a, b, t) => a.split(',').map((v, k) => Math.round(+v + (+b.split(',')[k] - v) * t)).join(',');
   // a page served by skill_live.py may not open a file on the disk, so there the server hands the SKILL.md out
   const served = !D.site && /^https?:$/.test(location.protocol);
   const dirOf = i => D.dirs && D.dirs[i] ? D.dirs[i].split('/').map(encodeURIComponent).join('/') + '/' : ''; // its group folder in the repo
   const fileUri = i => (served ? 'skill/' : D.repo + '/' + dirOf(i)) + encodeURIComponent(nm(i)) + '/SKILL.md';
-  function rng(a) {
-    return () => {
-      a = (a + 0x6D2B79F5) | 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
 

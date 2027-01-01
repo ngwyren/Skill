@@ -7,7 +7,7 @@
   // its session still sends a fainter impulse out of it (see fire)
   const KEPT = Math.fround(.38);
   const nowOf = i => clamp((ACT[i] - KEPT) / (1 - KEPT), 0, 1); // how far it is in use this moment, eased as ACT is
-  const runWord = i => (RUN[i] >= 1 ? ' · running' : RUN[i] ? ' · in context' : '');
+  const runWord = i => (RUN[i] >= 1 ? ' · đang chạy' : RUN[i] ? ' · trong ngữ cảnh' : '');
   const runBy = new Map(); // a skill in use now -> the names of the sessions using it
   const keptBy = new Map(); // a skill only kept in context -> the names of the sessions keeping it
   const threads = new Map(); // 'a>b' -> {a, b, live, c}: a session's skills in the order it took them up, in its colour
@@ -135,13 +135,14 @@
     if (text !== undefined) e.textContent = text;
     return e;
   };
+  const NOW = 'vừa xong';
   const ago = t => {
     const s = Math.max(0, (Date.now() - t) / 1000);
-    return s < 45 ? 'just now' : s < 3600 ? `${Math.max(1, Math.round(s / 60))} min` : s < 86400 ? `${Math.round(s / 3600)} h` : `${Math.round(s / 86400)} d`;
+    return s < 45 ? NOW : s < 3600 ? `${Math.max(1, Math.round(s / 60))} phút` : s < 86400 ? `${Math.round(s / 3600)} giờ` : `${Math.round(s / 86400)} ngày`;
   };
-  const STATUS = { busy: 'Working', idle: 'Idle' };
-  const VIA = { Skill: 'called with the Skill tool', '/': 'called with a slash command', file: 'a file in it was read or edited' };
-  const FEED = { on: 'Live', wait: 'Connecting…', lost: 'Reconnecting…', off: 'Offline', site: 'Not live here' };
+  const STATUS = { busy: 'Đang làm', idle: 'Đang nghỉ' };
+  const VIA = { Skill: 'gọi bằng công cụ Skill', '/': 'gọi bằng lệnh /', file: 'phiên đã đọc hoặc sửa file của nó' };
+  const FEED = { on: 'Trực tiếp', wait: 'Đang kết nối…', lost: 'Đang nối lại…', off: 'Ngoại tuyến', site: 'Chưa kết nối' };
   // a skill as a chip that flies to it; in use now, filled in the session's colour, and kept from earlier, outlined in it
   function skillChip(i, on, title, c, kept) {
     const b = el('button', 'chip' + (on ? ' on' : kept ? ' kept' : ''), nm(i));
@@ -152,20 +153,20 @@
   }
   function pickText(node) { const r = document.createRange(), s = getSelection(); r.selectNodeContents(node); s.removeAllRanges(); s.addRange(r); }
   function cmdBox(cmd) { // the command that starts the server, and a button that copies it
-    const box = el('div', 'cmd'), code = el('code', '', cmd), b = el('button', 'copy', 'Copy');
+    const box = el('div', 'cmd'), code = el('code', '', cmd), b = el('button', 'copy', 'Chép');
     b.type = 'button';
     b.addEventListener('click', () => {
-      const say = (t, ms) => { clearTimeout(b._t); b.textContent = t; b._t = setTimeout(() => { b.textContent = 'Copy'; }, ms); };
-      const manual = () => { pickText(code); say('Press ⌘C', 2400); }; // the clipboard refused: the command is selected instead
-      if (navigator.clipboard) navigator.clipboard.writeText(cmd).then(() => say('Copied', 1600), manual); else manual();
+      const say = (t, ms) => { clearTimeout(b._t); b.textContent = t; b._t = setTimeout(() => { b.textContent = 'Chép'; }, ms); };
+      const manual = () => { pickText(code); say(MAC ? 'Nhấn ⌘C' : 'Nhấn Ctrl+C', 2400); }; // the clipboard refused: the command is selected instead
+      if (navigator.clipboard) navigator.clipboard.writeText(cmd).then(() => say('Đã chép', 1600), manual); else manual();
     });
     box.append(code, b);
     return box;
   }
-  let shownKey = '', sxWait = false;
+  let shownKey = '', sxWait = false, missed = false; // missed: the button looked for the live server and found none
   // force: rebuild now (the theme changed), keeping the keyboard focus on the same control
   function renderSessions(force = false) {
-    const key = JSON.stringify([feed, jumping, sessions.map(s => [s.id, s.name, s.busy, s.cloud, s.steps, s.status, ago(s.cloud ? s.last : s.since || s.last),
+    const key = JSON.stringify([feed, jumping, missed, sessions.map(s => [s.id, s.name, s.busy, s.cloud, s.steps, s.status, ago(s.cloud ? s.last : s.since || s.last),
       s.tool && s.tool.name, s.tool && s.tool.detail, (s.loaded || []).map(k => k.name), (s.skills || []).map(k => k.name)])]);
     if (key === shownKey) return; // nothing new to show: leave the panel alone
     const ul = $('sxList'), busyHere = () => ul.contains(document.activeElement) || ul.matches(':hover');
@@ -188,29 +189,29 @@
     const note = $('sxNote'), n = sessions.length, working = sessions.filter(s => s.busy).length;
     ul.replaceChildren(); note.replaceChildren();
     $('feed').classList.toggle('on', feed === 'on');
-    $('feedText').textContent = jumping ? 'Server found' : FEED[feed];
+    $('feedText').textContent = jumping ? 'Đã thấy server' : FEED[feed];
     const c = $('sxCount');
     c.hidden = feed !== 'on' || !n; c.textContent = n;
-    c.title = `${n} ${n === 1 ? 'session' : 'sessions'}, ${working} working`; c.setAttribute('aria-label', c.title);
+    c.title = `${n} phiên, ${working} phiên đang làm`; c.setAttribute('aria-label', c.title);
     for (const s of sessions) {
       const li = el('li', 'sx' + (s.busy ? ' busy' : '')), dot = el('span', 'dot');
       dot.setAttribute('aria-hidden', 'true');
       if (s.busy) setRun(li, hue(s));
-      const st = el('span', 'st num', s.cloud ? `Cloud · ${ago(s.last)}` : `${STATUS[s.status] || (s.busy ? 'Working' : 'Idle')} · ${ago(s.since || s.last)}`);
-      if (s.cloud) st.title = `Its latest message came in ${ago(s.last) === 'just now' ? 'just now' : ago(s.last) + ' ago'}`;
+      const st = el('span', 'st num', s.cloud ? `Đám mây · ${ago(s.last)}` : `${STATUS[s.status] || (s.busy ? STATUS.busy : STATUS.idle)} · ${ago(s.since || s.last)}`);
+      if (s.cloud) st.title = `Tin mới nhất của phiên: ${ago(s.last) === NOW ? NOW : ago(s.last) + ' trước'}`;
       li.append(dot, el('span', 'nm', s.name), st);
       if (s.busy) { // what it is doing this moment
         const d = el('span', 'doing');
         if (s.cloud && !s.steps) { // short in the row; the reason on hover
-          const w = el('span', 'what', 'Runs in the cloud');
-          d.title = 'Its steps show here while the Claude app on this machine has it open';
+          const w = el('span', 'what', 'Chạy trên đám mây');
+          d.title = 'Các bước của phiên hiện ở đây khi ứng dụng Claude trên máy này đang mở nó';
           d.append(w);
         }
         else if (s.tool) {
           d.append(el('span', 'tool', s.tool.name));
           if (s.tool.detail) d.append(el('span', 'what', s.tool.detail));
           d.title = s.tool.name + (s.tool.detail ? ' · ' + s.tool.detail : '');
-        } else d.append(el('span', 'what', 'Thinking…'));
+        } else d.append(el('span', 'what', 'Đang suy nghĩ…'));
         li.append(d);
       }
       const used = [], seenK = new Set(); // every skill it has taken up: in use in this turn, or kept in its context from earlier
@@ -224,27 +225,33 @@
         const both = s.busy && first.length && rest.length; // the two kinds told apart in words, where both show
         used.length = 0; used.push(...first, ...rest);
         for (const k of used) {
-          if (both && k === first[0]) chips.append(el('span', 'lbl', 'Now'));
-          if (both && k === rest[0]) chips.append(el('span', 'lbl', 'Earlier'));
+          if (both && k === first[0]) chips.append(el('span', 'lbl', 'Đang dùng'));
+          if (both && k === rest[0]) chips.append(el('span', 'lbl', 'Trước đó'));
           const how = VIA[k.via] || '';
-          if (k.i >= 0) chips.append(now.has(k.i) ? skillChip(k.i, s.busy, 'In use now: ' + how, hue(s))
-            : skillChip(k.i, false, `In its context from earlier (${how}), not used in this turn`, hue(s), s.busy));
-          else { const b = el('button', 'chip', k.name); b.type = 'button'; b.disabled = true; b.title = 'Not in the network'; chips.append(b); }
+          if (k.i >= 0) chips.append(now.has(k.i) ? skillChip(k.i, s.busy, 'Đang dùng: ' + how, hue(s))
+            : skillChip(k.i, false, `Còn trong ngữ cảnh từ trước (${how}), lượt này chưa dùng`, hue(s), s.busy));
+          else { const b = el('button', 'chip', k.name); b.type = 'button'; b.disabled = true; b.title = 'Không có trong mạng'; chips.append(b); }
         }
         li.append(chips);
       }
       ul.append(li);
     }
-    if (feed === 'on' && !n) note.textContent = 'No session is working right now.';
-    else if (feed === 'site') note.textContent = 'The Claude sessions light up this network live on its owner\'s Mac, while the live server runs there.';
+    if (feed === 'on' && !n) note.textContent = 'Hiện không có phiên nào đang làm việc.';
+    else if (feed === 'site') {
+      const b = el('button', 'link', missed ? 'Thử lại' : 'Kết nối với máy này');
+      b.type = 'button';
+      b.addEventListener('click', () => { missed = false; reach = 'asked'; connect(); });
+      note.append(el('div', '', missed ? 'Không thấy server trực tiếp trên máy này, hoặc trình duyệt chưa cho phép.'
+        : 'Các phiên Claude thắp sáng mạng này trên máy của chủ trang, khi server trực tiếp đang chạy.'), b);
+    }
     else if (feed === 'lost' || feed === 'off') {
       const url = `http://127.0.0.1:${LIVE.port}/`, a = el('a', '', url);
       a.href = url;
-      if (jumping) note.append('The live server is running. Opening ', a, '…');
+      if (jumping) note.append('Server trực tiếp đang chạy. Đang mở ', a, '…');
       else {
-        note.append(feed === 'lost' ? 'The live server stopped answering; this page reconnects by itself once it runs again. '
-          : location.protocol === 'file:' ? 'Opened from the file, so the sessions do not show here. '
-          : 'The live server is not running. ', feed === 'lost' ? 'To start it:' : 'Start it and this page follows them:');
+        note.append(feed === 'lost' ? 'Server trực tiếp ngừng phản hồi. Trang tự kết nối lại khi server chạy. '
+          : location.protocol === 'file:' ? 'Trang mở từ file nên không hiện các phiên. '
+          : 'Server trực tiếp chưa chạy. ', feed === 'lost' ? 'Để bật server:' : 'Bật server để trang theo dõi các phiên:');
         if (LIVE.cmd) note.append(cmdBox(LIVE.cmd));
       }
     }
@@ -256,7 +263,7 @@
     r.classList.toggle('on', !!who); r.classList.toggle('kept', !!kept);
     if (who || kept) setRun(r, TINT[i]); else { r.style.removeProperty('--run'); r.style.removeProperty('--run-ink'); }
     if (i === sel) setTone(i);
-    setText($('cRunText'), who ? `In use in ${who.join(', ')}` : kept ? `In the context of ${kept.join(', ')}, from earlier` : 'Not in use');
+    setText($('cRunText'), who ? `Đang dùng trong ${who.join(', ')}` : kept ? `Còn trong ngữ cảnh của ${kept.join(', ')} từ trước` : 'Hiện không dùng');
   }
   function setFeed(f) {
     feed = f;
@@ -266,19 +273,35 @@
     dirty = true;
   }
   let es = null, tries = 0, retryTimer = 0, heard = 0;
+  // The copy on the web is open to anyone, and a browser asks its visitor before a public page may reach their own
+  // machine. So it reaches for the live server only where that was allowed before, or where the visitor asks for it.
+  const REACH_KEY = 'skill-net-reach';
+  let reach = ''; // '' not allowed yet, 'asked' by the button just now, 'yes' it got through before or the browser allows it
+  async function mayReach() {
+    try { if (localStorage.getItem(REACH_KEY) === '1') return true; } catch (e) { /* no storage */ }
+    for (const name of ['loopback-network', 'local-network-access']) { // what browsers call the permission
+      try { if ((await navigator.permissions.query({ name })).state === 'granted') return true; } catch (e) { /* not known here */ }
+    }
+    return false;
+  }
   function connect() { // follow the server's feed; when it drops, keep trying, a little slower each time
     // the copy on the web reaches across to the server on this machine, which lets that one page in; elsewhere it only waits
     if (!D.site && !/^https?:$/.test(location.protocol)) { setFeed('off'); probe(); return; }
     clearTimeout(retryTimer);
     if (es) es.close();
-    setFeed(D.site && !heard ? 'site' : tries ? 'lost' : 'wait');
+    if (D.site && !reach) { setFeed('site'); mayReach().then(ok => { if (ok && !reach) { reach = 'yes'; connect(); } }); return; }
+    setFeed(D.site && !heard ? (reach === 'asked' ? 'wait' : 'site') : tries ? 'lost' : 'wait');
     const src = es = new EventSource(D.site ? `http://127.0.0.1:${LIVE.port}/live` : 'live');
-    const hear = () => { heard = Date.now(); tries = 0; };
+    const hear = () => {
+      heard = Date.now(); tries = 0;
+      if (D.site && reach !== 'yes') { reach = 'yes'; try { localStorage.setItem(REACH_KEY, '1'); } catch (e) { /* no storage: it asks again next time */ } }
+    };
     src.addEventListener('state', e => { hear(); feed = 'on'; applyState(JSON.parse(e.data)); });
     src.addEventListener('act', e => { hear(); onAct(JSON.parse(e.data)); });
     src.addEventListener('ping', hear);
     src.addEventListener('error', () => {
       if (src !== es || src.readyState === 1) return;
+      if (reach === 'asked') { src.close(); es = null; reach = ''; missed = true; setFeed('site'); return; } // nothing there, or not allowed: said once, not tried for ever
       const f = D.site && !heard ? 'site' : 'lost'; // on the web, a server never reached is not one that was lost
       if (feed !== f) setFeed(f);
       if (src.readyState === 2) { tries++; retryTimer = setTimeout(connect, Math.min(15000, 1000 * 2 ** Math.min(4, tries))); }

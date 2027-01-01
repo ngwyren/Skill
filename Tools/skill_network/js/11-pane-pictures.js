@@ -12,10 +12,22 @@
   const paneRims = PANE_HOSTS.map(host => {
     const r = makeRim(host, host.querySelector('.rimgl'), { onFail: () => host.classList.add('nogl'), fps: 30, soft: SHARP.includes(host) ? 0 : 1 });
     r.tone = inkTone();
-    if (r.ok && window.ResizeObserver) new ResizeObserver(() => { r.r = 0; r.draw(); }).observe(host); // shown again, or a new size or shape
-    r.draw();
+    if (window.ResizeObserver) new ResizeObserver(() => { r.r = 0; r.draw(); }).observe(host); // shown again, or a new size or shape
     return r;
   });
+  function startRims() { // once the network shows: the panes in view one after another, then the rest while the page idles
+    rimsOn = true;
+    const all = [...paneRims, rim], seen = k => k < PANE_HOSTS.length && !PANE_HOSTS[k].hidden && !!PANE_HOSTS[k].offsetWidth;
+    const now = all.filter((_, k) => seen(k)), later = all.filter((_, k) => !seen(k));
+    const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 2000 }) : f => setTimeout(f, 120);
+    const next = () => {
+      const r = now.shift() || later.shift();
+      if (!r) return;
+      if (r.ok) r.draw(); // a hidden pane draws nothing: it is only made ready
+      if (now.length) setTimeout(next); else idle(next);
+    };
+    next();
+  }
   // A picture of the card's contents for the GPU to draw while the card comes or goes: the card's own markup with the
   // page's style sheet in an SVG image, which the browser lays out and paints just as the page does, without the glass.
   // Every change to the contents counts one up, and the GPU's picture carries the count it was taken at, so a picture
@@ -72,7 +84,7 @@
     const dpr = Math.min(devicePixelRatio || 1, 2), pw = Math.round(w * dpr), ph = Math.round(h * dpr);
     const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     if (!PAGE_CSS_URI) PAGE_CSS_URI = encodeURIComponent(esc(PAGE_CSS));
-    const head = `<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${ph}" viewBox="0 0 ${w} ${h}" data-theme="${DARK ? 'dark' : 'light'}">` +
+    const head = `<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${ph}" viewBox="0 0 ${w} ${h}" data-theme="${DARK ? 'dark' : 'light'}"${TOUCH ? ' data-touch=""' : ''}>` +
       `<foreignObject x="${-pane.clientLeft}" y="${-pane.clientTop}" width="${ow}" height="${oh}">` +
       `<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:${ow}px;height:${oh}px;font:13px/1.45 var(--font);color:var(--ink);` +
       // the page sets its text smoothing on html and body, which a picture has neither of: without it here, macOS draws the

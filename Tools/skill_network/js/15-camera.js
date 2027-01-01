@@ -107,14 +107,14 @@
     beatSkip = 0;
     try {
       const dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now; frameDt = dt;
-      const moving = stepCam(dt), busy = stepLive(dt, now), born = stepBirths(now);
+      const slid = stepStage(dt), moving = stepCam(dt) || slid, busy = stepLive(dt, now), born = stepBirths(now);
       PULSE = RM || !live ? 0 : .5 - .5 * Math.cos(now * TAU / 1400); // one breath every 1.4 s
       // a card crossing to the other side of its dot, and names still fading in or out, want more frames; a redraw asked
       // for while drawing (a name lit under a still pointer) is kept for the next one
       const quick = DPR > 1 && !RM && handMoving(now), res = quick ? Math.min(DPR, quickRes) : DPR;
       if (res !== RES) { setRes(res); dirty = true; }
       // the slow turn alone moves a dot a fraction of a pixel a frame: 30 frames a second are enough for it
-      const idle = (moving || busy) && !quick && !liveFast && !born && !dirty && !cross && !fly && !zoomTo && now - (drawnAt || lastIdle) < 1000 / 30 - 3;
+      const idle = (moving || busy) && !quick && !liveFast && !born && !dirty && !slid && !cross && !fly && !zoomTo && now - (drawnAt || lastIdle) < 1000 / 30 - 3;
       if (idle) { requestAnimationFrame(frame); return; }
       if (moving || busy || born || dirty || cross) {
         lastIdle = now;
@@ -126,7 +126,7 @@
         drawnAt = now; dirty = false; draw(now); dirty = dirty || labelsMoving;
       } else drawnAt = 0;
     } catch (err) { // said once, and the next frame tries again: one bad frame must not stop the network for good
-      if (!frameErr) { frameErr = true; console.error('skill-net: a frame failed', err); showStatus('Something went wrong drawing the network. Reload the page.'); }
+      if (!frameErr) { frameErr = true; console.error('skill-net: a frame failed', err); showStatus('Có lỗi khi vẽ mạng. Hãy tải lại trang.'); }
     }
     requestAnimationFrame(frame);
   }

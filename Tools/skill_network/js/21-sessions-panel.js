@@ -102,7 +102,7 @@
   // The panel down to its title bar, and the next visit opens it the same way; on opening the page it is put in place,
   // unmoving. Without the GPU, or with less motion wanted, its list rolls up into the bar and out again.
   function foldSessions(fold, now) {
-    const p = $('sessions'), body = $('sxBody'), b = $('sxFold'), say = fold ? 'Show the sessions' : 'Hide the sessions';
+    const p = $('sessions'), body = $('sxBody'), b = $('sxFold'), say = fold ? 'Hiện các phiên' : 'Ẩn các phiên';
     if (now) p.classList.add('instant');
     p.classList.toggle('folded', fold); // its corners round into a pill's ends and the arrow turns
     b.setAttribute('aria-expanded', String(!fold)); b.setAttribute('aria-label', say); b.title = say;
@@ -115,5 +115,8 @@
   // a click on these leaves the focus where it was, so no ring stays round the button afterwards and the next key
   // (Space runs or pauses the network) doesn't press it again; from the keyboard, with Tab, they still take the focus
   for (const b of [$('sxFold'), themeBtn, $('fcClear')]) b.addEventListener('pointerdown', e => e.preventDefault());
-  try { if (localStorage.getItem(FOLD_KEY) === '1') foldSessions(true, true); } catch (e) { /* no storage */ }
+  try { // folded last time; and on a phone, the web's copy starts with it folded: it has no sessions to list, and the network needs the room
+    const f = localStorage.getItem(FOLD_KEY);
+    if (f === '1' || (f === null && D.site && innerWidth <= 760)) foldSessions(true, true);
+  } catch (e) { /* no storage */ }
 

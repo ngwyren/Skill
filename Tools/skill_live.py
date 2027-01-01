@@ -1007,7 +1007,7 @@ def watch(feed, hub, halt):
                 if not busy:
                     continue
                 v = tr.view(now) if live else {}  # its steps are no longer followed: show none of what they took up
-                views.append({'id': sid, 'name': cloud.titles.get(sid) or 'Cloud session', 'busy': True, 'cloud': True,
+                views.append({'id': sid, 'name': cloud.titles.get(sid) or 'Phiên đám mây', 'busy': True, 'cloud': True,
                               'status': 'cloud', 'steps': live, 'since': tr.turn if live and tr.turn else c['since'],
                               'last': max(tr.last if tr else 0, c['last'] if c else 0), 'turn': tr.turn if tr else 0,
                               'tool': next(reversed(tr.pending.values())) if live and tr.pending else None,

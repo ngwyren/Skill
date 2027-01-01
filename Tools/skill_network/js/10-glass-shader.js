@@ -11,9 +11,14 @@
   // ends lead. Changing skills, the new contents come in over the old ones the same way, the old going out of focus ahead
   // of the front, so nothing goes back out first.
   // fps: at most so many frames a second, if given; soft: how far its contents blur and are carried as they come (uSoft)
+  // Its WebGL is set up the first time it is asked for (ok) or drawn: seven of them at once held up the page's first
+  // picture, so none starts before the network shows (startRims), and those of panes not open yet are made while it idles.
+  let rimsOn = false;
   function makeRim(host, c, { onFail = () => {}, fps = 0, soft = 1 } = {}) {
-    const gl = c && c.getContext('webgl2', { premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
-    const st = { tone: [17 / 255, 20 / 255, 24 / 255], gain: .55, soft, t0: performance.now(), raf: 0, ok: false, draw: () => {}, last: 0,
+    let gl = null, pr = null, blank = null, made = false, good = false;
+    const U = {};
+    const st = { tone: [17 / 255, 20 / 255, 24 / 255], gain: .55, soft, t0: performance.now(), raf: 0, draw: () => {}, last: 0,
+      get ok() { if (!made) setUp(); return good; },
       prog: 0, dir: 1, texOn: 0, halo: 0, flash: 0, tex: null, texW: 0, texH: 0, texGen: -1,
       old: null, oldW: 0, oldH: 0, oldOn: 0, oldProg: 1, tw: {}, setPicture: () => false, keepOld: () => {}, dropOld: () => {} };
     // At a ratio of device to CSS pixels that is not whole (page zoom, display scaling), the page's text is drawn a fraction
@@ -58,7 +63,6 @@
         if (u >= 1) st.set(k, w.to);
       }
     };
-    if (!gl) { onFail(); return st; }
     const VS = `#version 300 es
 in vec2 aPos; void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`;
     const FS = `#version 300 es
@@ -161,27 +165,30 @@ void main() {
   o = (txt + col * (1.0 - txt.a)) * inside;
 }`;
     const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; };
-    const pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
-    gl.bindAttribLocation(pr, 0, 'aPos'); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { onFail(); return st; }
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const U = {};
-    for (const n of ['uSize', 'uPx', 'uTexSize', 'uOldSize', 'uR', 'uN', 'uT', 'uGain', 'uFlash', 'uP', 'uDir', 'uTexOn', 'uHalo', 'uDpr', 'uDark',
-      'uOldOn', 'uOldP', 'uSoft', 'uTone', 'uTex', 'uOld']) U[n] = gl.getUniformLocation(pr, n);
-    const blank = gl.createTexture(); // bound while there is no picture, so the sampler always has a texture
-    gl.bindTexture(gl.TEXTURE_2D, blank);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-    st.ok = true;
-    c.addEventListener('webglcontextlost', () => { // the GPU was reset: fall back to the plain glass from here on
-      st.ok = false; st.setPicture = () => false; st.keepOld = st.dropOld = () => {};
-      st.draw = st.now = () => {}; // tweens still settle on their timers
-      cancelAnimationFrame(st.raf); st.raf = 0; onFail();
-    }, { once: true });
+    const fail = () => { good = false; st.setPicture = () => false; st.keepOld = st.dropOld = () => {}; st.draw = st.now = () => {}; onFail(); };
+    function setUp() {
+      made = true;
+      gl = c && c.getContext('webgl2', { premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
+      if (!gl) { fail(); return; }
+      pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+      gl.bindAttribLocation(pr, 0, 'aPos'); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { fail(); return; }
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      for (const n of ['uSize', 'uPx', 'uTexSize', 'uOldSize', 'uR', 'uN', 'uT', 'uGain', 'uFlash', 'uP', 'uDir', 'uTexOn', 'uHalo', 'uDpr', 'uDark',
+        'uOldOn', 'uOldP', 'uSoft', 'uTone', 'uTex', 'uOld']) U[n] = gl.getUniformLocation(pr, n);
+      blank = gl.createTexture(); // bound while there is no picture, so the sampler always has a texture
+      gl.bindTexture(gl.TEXTURE_2D, blank);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+      good = true;
+      c.addEventListener('webglcontextlost', () => { // the GPU was reset: fall back to the plain glass from here on
+        cancelAnimationFrame(st.raf); st.raf = 0; fail(); // tweens still settle on their timers
+      }, { once: true });
+    }
     st.setPicture = s => { // a picture of the contents (snapCard) for the GPU, with its smaller copies for the blur
-      if (!s) return false;
+      if (!s || !st.ok) return false;
       try {
         if (!st.tex) st.tex = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, st.tex);
@@ -207,7 +214,7 @@ void main() {
       const easing = Object.keys(st.tw).length > 0 || now < (st.full || 0); // read before step: a tween's last frame is drawn too
       step(now);
       wipe();
-      if (host.hidden) return;
+      if (host.hidden || !st.ok) return;
       const more = () => { if (!RM && !document.hidden) st.raf = requestAnimationFrame(frame); }; // keeps moving while it shows
       // the cap is for the light idling round the rim; live (its pane is moving) or opening, closing or changing (a tween
       // under way), every frame the screen shows, or the front steps at half the rate of the glass fading round it
@@ -247,7 +254,7 @@ void main() {
     st.now = () => { if (host.hidden) return; if (st.raf) cancelAnimationFrame(st.raf); st.last = 0; frame(performance.now()); };
     st.draw = restart => {
       if (restart) st.t0 = performance.now();
-      if (!st.raf) st.raf = requestAnimationFrame(frame);
+      if (rimsOn && !st.raf) st.raf = requestAnimationFrame(frame);
     };
     document.addEventListener('visibilitychange', () => { if (!document.hidden && !host.hidden) st.draw(); });
     return st;

@@ -5,14 +5,14 @@
   }
   function renderDesc(i) { // in Vietnamese when there is a translation; the English original is a click away
     const en = nodes[i][2] || '', vi = nodes[i][3] || '', d = $('cDesc'), useVi = showVi && !!vi;
-    d.textContent = (useVi ? vi : en) || 'This SKILL.md has no description.';
+    d.textContent = (useVi ? vi : en) || 'SKILL.md này không có mô tả.';
     d.lang = useVi ? 'vi' : 'en';
     d.classList.remove('open');
-    $('cMore').textContent = 'More';
-    $('cLang').hidden = !vi; $('cLang').textContent = useVi ? 'Show original' : 'Show Vietnamese';
+    $('cMore').textContent = 'Xem thêm';
+    $('cLang').hidden = !vi; $('cLang').textContent = useVi ? 'Xem bản gốc' : 'Xem tiếng Việt';
     $('cNoVi').hidden = !!vi;
   }
-  function fitDesc() { // "More" only when the text is cut off
+  function fitDesc() { // "Xem thêm" only when the text is cut off
     const d = $('cDesc');
     $('cMore').hidden = !d.classList.contains('open') && d.scrollHeight <= d.clientHeight + 1;
   }
@@ -23,7 +23,7 @@
       list.replaceChildren(...chips);
       if (had) card.focus({ preventScroll: true });
     }
-    setText($('cRelTitle'), rel.length > 8 ? `Related · 8 of ${rel.length}` : 'Related');
+    setText($('cRelTitle'), rel.length > 8 ? `Liên quan · 8 trong ${rel.length}` : 'Liên quan');
     if ($('cRel').hidden !== !rel.length) $('cRel').hidden = !rel.length;
   }
   function select(i, go, from) {

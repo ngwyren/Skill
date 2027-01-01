@@ -4,6 +4,12 @@
     // on the way to its dot the card stays on screen, at the edge nearest the dot, rather than going out and coming back
     const show = vis || (!!fly && fly.node === sel && PS[sel] > 0);
     card.style.opacity = show ? '1' : '0'; card.style.pointerEvents = show ? '' : 'none';
+    if (phone()) { // at the foot of the screen, the network moved up above it (see stageY): beside the dot there is no room
+      cross = null; cardSide = 0; lead.setAttribute('hidden', '');
+      card.style.transform = `translate(${onGrid((W - cardW) / 2)}px, ${onGrid(Math.max(16, H - cardH - 16))}px)`;
+      lightFrom(true);
+      return;
+    }
     // beside the dot, its top a little above it, with room for the leader between them. Opening, it goes towards the
     // wider part of the screen; then it keeps to that side while it fits there, so it does not swap as the network turns,
     // and when it no longer fits but would on the other side, it crosses over. Fitting means clear of the screen's edges
@@ -33,13 +39,15 @@
     const showLead = vis && !(x0 > x - 2 && x0 < x + cardW + 2);
     lead.toggleAttribute('hidden', !showLead); // an <svg> has no hidden property, only the attribute
     if (showLead) $('leadPath').setAttribute('d', `M${x0.toFixed(1)} ${y0.toFixed(1)}L${kx.toFixed(1)} ${ey.toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}`);
-    if (right !== cardRight) { // light comes in from the dot's side
-      cardRight = right;
-      card.classList.toggle('from-right', !right);
-      card.style.setProperty('--side', right ? '0%' : '100%'); card.style.setProperty('--sx', right ? '-1' : '1');
-    }
+    lightFrom(right);
   }
   let cardRight = null;
+  function lightFrom(right) { // light comes in from the dot's side: the card is to its right, or to its left
+    if (right === cardRight) return;
+    cardRight = right;
+    card.classList.toggle('from-right', !right);
+    card.style.setProperty('--side', right ? '0%' : '100%'); card.style.setProperty('--sx', right ? '-1' : '1');
+  }
   let cardSide = 0, cardOff = 48, cross = null, panelBox = null; // the card's side of its dot, and its crossing to the other
   const crossEase = u => (u < .5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2);
   if (window.ResizeObserver) new ResizeObserver(() => { // where the sessions panel is, read when its size changes, not each frame

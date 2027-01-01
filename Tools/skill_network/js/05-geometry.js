@@ -21,9 +21,9 @@
     const D = fitD, c2 = Math.cos(PITCH0), s2 = Math.sin(PITCH0), n = GN;
     const hw = new Float64Array(n), sx = new Float64Array(n), sy = new Float64Array(n), sr = new Float64Array(n), lx = new Float64Array(n), ly = new Float64Array(n);
     for (const k of ks) { // half the width of the name as drawLabels() draws it, in pixels
-      const t1 = glabel(k).toUpperCase();
+      const t1 = GNAME[k];
       ctx.font = `600 10.5px ${FONT}`; const w1 = ctx.measureText(t1).width + 1.6 * t1.length;
-      ctx.font = `500 10px ${FONT}`; const w2 = ctx.measureText(plural(gSize[k])).width;
+      ctx.font = `500 10px ${FONT}`; const w2 = ctx.measureText(GCOUNT[k]).width;
       hw[k] = Math.max(w1, w2) / 2 + 3;
     }
     let best = YAW0, bestS = Infinity;
@@ -79,20 +79,33 @@
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     if (dpr !== DPR) dropSprites(); // the text images are drawn for the screen's pixel size
     DPR = dpr; W = innerWidth; H = innerHeight;
-    sky.width = Math.round(W * DPR); sky.height = Math.round(H * DPR);
     RES = 0; setRes(DPR);
-    const wide = W >= 900;
-    stage.l = wide ? 344 : 12; stage.r = wide ? W - 40 : W - 12; stage.t = wide ? 70 : 112; stage.b = wide ? H - 60 : H - 150;
+    const wide = W >= 900 || (W > 760 && H < 560); // a phone on its side too: the panel stands beside the network, not over it
+    stage.l = wide ? 344 : 12; stage.r = wide ? W - 40 : W - 12; stage.t = wide ? 70 : 112; stage.b = wide ? H - 60 : H - 70;
     CX0 = (stage.l + stage.r) / 2; CY0 = (stage.t + stage.b) / 2;
     FL = Math.max(80, Math.min(stage.r - stage.l, stage.b - stage.t) / 2) / Math.tan(FOV / 2);
-    paintSky(); measureCard(); dirty = true;
+    measureCard(); dirty = true;
     // setting a canvas's size clears it (to black: it has no alpha), so it is drawn again before the browser shows it
-    if (ready) { beatSkip = 1e9; draw(performance.now()); }
+    if (ready) { CY0 = stageY(); beatSkip = 1e9; draw(performance.now()); } else clearNet();
   }
-  function paintSky() {
-    const g = sky.getContext('2d');
-    g.setTransform(DPR, 0, 0, DPR, 0, 0);
-    g.fillStyle = `rgb(${BG})`; g.fillRect(0, 0, W, H);
+  function clearNet() { // the page's colour, for as long as there is no network to draw: left black, a light page opened dark
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    ctx.fillStyle = `rgb(${BG})`; ctx.fillRect(0, 0, cv.width, cv.height); // an opaque canvas: nothing under it to blend
+  }
+  // On a phone an opened skill's card sits at the foot of the screen, so the network moves up until the skill's dot is in
+  // the middle of what the card leaves free; anywhere else the network's middle stays where it is.
+  const phone = () => W <= 760; // as in the style sheet
+  function stageY() {
+    const mid = (stage.t + stage.b) / 2;
+    if (!phone() || sel < 0 || card.hidden || wave.closing) return mid;
+    const top = panelBox ? panelBox.bottom : stage.t, foot = H - cardH - 16;
+    return clamp((top + foot) / 2, Math.min(top + 28, mid), mid);
+  }
+  function stepStage(dt) { // true while it still moves there
+    const d = stageY() - CY0;
+    if (!d) return false;
+    CY0 = RM || Math.abs(d) < .25 ? CY0 + d : CY0 + d * (1 - Math.exp(-dt * 7));
+    return true;
   }
   function measureCard() { if (!card.hidden) { cardW = card.offsetWidth; cardH = card.offsetHeight; } }
 

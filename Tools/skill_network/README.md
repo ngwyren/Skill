@@ -7,6 +7,8 @@ Claude sessions' activity.
 - `page.html`: the markup. The line `/*@include style.css*/` is replaced by `style.css`, and `/*@include js/*/`
   by every file in `js/`, in the order of their names.
 - `style.css`: the look: theme colours, the glass panes, the card, the search, the tip and the chip.
+- `bake.mjs`: lays the network out in Node as the page is built (the build calls it), so a first visit shows it at once.
+  Without Node the page lays itself out on the first visit.
 - `js/`: the script, in parts. The parts share one scope (one function wraps them all, in `page.html`), so a part
   can use what an earlier part defines, and the number in front of each name is the order the page runs them in.
 
@@ -15,8 +17,9 @@ Claude sessions' activity.
 | `01-core` | Constants every part uses: the field of view, the turn, the fonts, `clamp`, number formatting |
 | `02-data` | The skills, groups and links from the data, their neighbours, the theme's palette and the links to the notes |
 | `03-state` | The canvas, the camera, what is selected, and snapping a pane to device pixels (`onGrid`) |
-| `04-layout` | The 3D force layout, one cluster per group, kept between visits |
-| `05-geometry` | Group centres, the links' curves, resizing, the sky, and the projection from 3D to the screen |
+| `04-force` | The 3D force layout itself, one cluster per group; nothing of the page in it, as `bake.mjs` runs it too |
+| `04-layout` | Where each skill sits: as built, or laid out here; kept between visits, with new skills laid in |
+| `05-geometry` | Group centres, the links' curves, resizing, where the network sits on a phone, and the projection from 3D to the screen |
 | `06-frame` | A frame: which skills are lit, a new skill being born, and `draw()` |
 | `07-wiring` | The links, the sessions' threads, the packets of light and the dots |
 | `08-labels` | The names: drawn once as images so they move smoothly, and placed each frame |
@@ -35,5 +38,7 @@ Claude sessions' activity.
 | `21-sessions-panel` | Folding and unfolding the sessions panel |
 | `22-controls` | The card's buttons and the keyboard |
 | `23-start` | Resizing, restoring the view after a rebuild, and starting the page |
+
+The build leaves the comments out of the page (`lighter` in the build script), so write as many as help here.
 
 To see a change, run the build again; a page served by `skill_live.py` reloads itself.

@@ -1,7 +1,7 @@
   $('cClose').addEventListener('click', () => select(-1));
   $('cMore').addEventListener('click', () => {
     const open = $('cDesc').classList.toggle('open');
-    $('cMore').textContent = open ? 'Less' : 'More'; fitDesc(); measureCard();
+    $('cMore').textContent = open ? 'Thu gọn' : 'Xem thêm'; fitDesc(); measureCard();
   });
   $('cLang').addEventListener('click', () => { showVi = !showVi; if (sel >= 0) { renderDesc(sel); fitDesc(); measureCard(); } });
   $('fcClear').addEventListener('click', () => { setFocusGroup(-1, false); touched(); });
