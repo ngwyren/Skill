@@ -49,6 +49,10 @@
     }
     return w;
   }
+  const GY = new Float32Array(GN), GX = new Float32Array(GN); // how far each group name has moved out of the way of names in use, eased
+  const ROOM = []; // the places a covered group name tries, nearest first, a step up before a step down
+  for (let u = -140; u <= 140; u += 14) for (const x of [0, -70, 70, -140, 140]) if (u || x) ROOM.push([u, x]);
+  ROOM.sort((p, q) => Math.hypot(p[0], p[1] * .6) - Math.hypot(q[0], q[1] * .6) || q[0] - p[0]);
   const GA = new Float32Array(GN), NA = new Float32Array(N), WANT = new Uint8Array(N); // how strongly each group name and neuron name shows, eased
   const TA = new Float32Array(N), TON = new Uint8Array(N); // the same for the names of skills in use, and which of them have room
   const CROWD = 24, CROWD_MAX = 60; // past CROWD names at once they stay by their own dots, and only those with room show
@@ -114,8 +118,17 @@
     TON.fill(0);
     for (const t of tags) if (t.fits) TON[t.i] = 1;
     GLB.length = 0;
-    for (const { k, lx, ly, t1, t2, f, box } of grps) { // the group names; a click on one shows just that group
+    const lift = (b, up, dx = 0) => [b[0] + dx, b[1] - up, b[2] + dx, b[3] - up];
+    const taken2 = []; // where the group names already placed this frame sit
+    for (const { k, lx: lx0, ly: ly0, t1, t2, f, box: box0 } of grps) { // the group names; a click on one shows just that group
       const lit = k === hovGroup || k === focusGroup;
+      let up = 0, side = 0; // a name in use over the group name: the group name steps into the nearest room rather than fading under it
+      if (hits(box0, boxes)) {
+        const room = ROOM.find(([u, x]) => !hits(lift(box0, u, x), boxes) && !hits(lift(box0, u, x), taken2));
+        if (room) [up, side] = room; // no room near: it stays and steps back
+      }
+      taken2.push(lift(box0, up, side));
+      const dy = ease(GY, k, up), dx = ease(GX, k, side), box = lift(box0, dy, dx), ly = ly0 - dy, lx = lx0 + dx;
       let a = fade * (.55 + .45 * f);
       if (focusGroup >= 0 && focusGroup !== k) a *= .3;
       if (sel >= 0) a *= .45;
