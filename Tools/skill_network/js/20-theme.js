@@ -9,7 +9,7 @@
     const v = glassFx(); for (const f of lensFx) f(v);
     themeBtn.setAttribute('aria-pressed', String(dark)); $('themeColor').content = dark ? '#0e1013' : '#ffffff'; // and a phone browser's own bars
     if (sel >= 0) { setTone(sel); renderRel(sel); renderRun(sel); rim.draw(); staleCard(); }
-    for (const r of paneRims) { r.tone = inkTone(); r.draw(); }
+    for (const r of paneRims) { r.tone = rimTone(); r.draw(); }
     shownKey = ''; renderSessions(true);
     dirty = true; if (ready) draw(performance.now()); else clearNet(); // the new colours are in place for the reveal's first frame
     if (ready) warmText(); // the names' images again, in the new colours

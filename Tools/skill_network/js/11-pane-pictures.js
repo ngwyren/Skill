@@ -6,12 +6,12 @@
   const rim = makeRim(card, $('rimgl'), { onFail: () => card.classList.add('nogl') });
   // the sessions panel, the search field and its list, a dot's tip, a group's chip and the theme switch: the same light
   // in ink, at most 30 frames a second while it only idles round the rim (every frame while a pane moves or changes)
-  const inkTone = () => getComputedStyle(document.documentElement).getPropertyValue('--ink-rgb').split(',').map(v => parseFloat(v) / 255);
+  const rimTone = () => getComputedStyle(document.documentElement).getPropertyValue('--rim-rgb').split(',').map(v => parseFloat(v) / 255);
   const PANE_HOSTS = [$('sessions'), $('q').closest('.field'), $('resPane'), $('tipIn'), $('focusChip'), $('themeBtn')];
   const SHARP = [$('tipIn'), $('focusChip')]; // a line of small text: its contents come in sharp (uSoft 0)
   const paneRims = PANE_HOSTS.map(host => {
     const r = makeRim(host, host.querySelector('.rimgl'), { onFail: () => host.classList.add('nogl'), fps: 30, soft: SHARP.includes(host) ? 0 : 1 });
-    r.tone = inkTone();
+    r.tone = rimTone();
     if (window.ResizeObserver) new ResizeObserver(() => { r.r = 0; r.draw(); }).observe(host); // shown again, or a new size or shape
     return r;
   });

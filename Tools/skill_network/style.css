@@ -1,5 +1,5 @@
   :root {
-    color-scheme: light;
+    color-scheme: only light; /* only: a phone in dark mode would darken the page by itself, and the glass came out grey */
     --bg: #ffffff;
     --ink: #111418;
     --ink-2: #454d59;
@@ -18,11 +18,12 @@
     --roll: cubic-bezier(.32, .72, 0, 1); /* starts gently and comes to rest slowly, like a sheet sliding: for what opens and shuts */
     --ink-rgb: 17, 20, 24; /* the ink as numbers, for its see-through shades */
     --shade-rgb: 17, 20, 24; /* shadows */
+    --rim-rgb: 92, 150, 255; /* the light moving round a pane of glass: pale blue, as ink on white it read as black smudges */
     --glass-fx: saturate(190%) brightness(1.06); /* what glass does to what lies behind it, after the blur */
   }
   /* the dark theme: light and ink swapped; each session keeps its colour */
   :root[data-theme="dark"] {
-    color-scheme: dark;
+    color-scheme: only dark;
     --bg: #0e1013;
     --ink: #eceef1;
     --ink-2: #b3bac3;
@@ -30,6 +31,7 @@
     --ink-4: #4b525b;
     --ink-rgb: 236, 238, 241;
     --shade-rgb: 0, 0, 0;
+    --rim-rgb: 236, 238, 241;
     --line: rgba(236, 238, 241, .14);
     --line-2: rgba(236, 238, 241, .08);
     --wash: rgba(236, 238, 241, .05);
@@ -333,3 +335,5 @@
   :root[data-touch] .rel .chip { height: 32px; line-height: 30px; }
   :root[data-touch] .btn { height: 40px; }
   :root[data-touch] .results li { min-height: 42px; }
+  /* and less see-through, where a list or a card lies over another pane or the network: Safari let their text show through */
+  :root[data-touch] .results.glass, :root[data-touch] .card.glass { background: var(--surface); }
