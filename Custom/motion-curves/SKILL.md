@@ -28,6 +28,8 @@ One curve describes how a move spends its time: `x1, y1, x2, y2`, the two handle
 | Spin, scroll, progress, loop | `0, 0, 1, 1` | easing a loop makes it pulse at the seam |
 | Opacity or colour | `0.33, 0, 0.67, 1` | the eye hardly sees a strong ease here |
 
+Not sure? Settle longer than you hold back, such as 50/75 (`0.5, 0, 0.25, 1`). In the five designers' libraries that come with Flow, 29 of 75 curves start and end near rest. 16 of those are even on both sides, 11 settle longer and only 2 hold back longer.
+
 Then check these:
 
 1. **Steeper curves need more time.** A 90/90 move covers most of its distance in a small part of its length, so at 10 frames it reads as a cut. Lengthen the move before you soften the curve.
@@ -53,6 +55,7 @@ python scripts/curve.py 0.34,1.56,0.64,1 --from 0 --to 100 --seconds 0.5
 | Remotion | `Easing.bezier(x1, y1, x2, y2)` |
 | GSAP | `CustomEase.create("name", "M0,0 C x1,y1 x2,y2 1,1")` (register the CustomEase plugin) |
 | Lottie | on the first keyframe: `"o": {"x": [x1], "y": [y1]}, "i": {"x": [x2], "y": [y2]}` |
+| Flow (After Effects) | the same four numbers, typed or pasted into its value field |
 | Blender | handles at `frame + x * length`, `value + y * change`, handle type `FREE` |
 | After Effects | influence and speed, below |
 
@@ -78,6 +81,20 @@ What to know when scripting it yourself:
 - **Position is spatial.** It has one speed along its path, so a curve that overshoots needs Separate Dimensions first. On a curved path the speed must come from the path's length, not the straight distance.
 - Speed depends on `dv` and `dt`. If someone retimes the keys, a curve with speed 0 at both ends survives; an overshoot has to be applied again.
 - Expressions take over from keyframes. If an ease seems to do nothing, look for one.
+
+### With Flow or Motion Tools Pro
+
+**Flow** draws and applies exactly these curves. `assets/motion-curves.flow` holds the table above as a Flow library: import it in the user library (the star tab).
+
+- The arrow buttons choose the side: into the key, both, or out of it. Clicking a preset with Shift applies the ease in only, Alt the ease out only, Ctrl both.
+- While dragging a handle, Shift snaps it to the floor or ceiling (speed 0), Ctrl keeps its length, Alt keeps its angle, Ctrl+Shift moves both handles alike.
+- It can read the curve between two selected keys. Use that to copy a move you like, or to check what a script wrote.
+- It writes to the keys, or to an expression. Keys are easier to hand over. An expression keeps its shape when someone retimes the keys.
+- A `.flow` file is plain JSON: `{"name": "x1,y1,x2,y2"}`.
+
+**Motion Tools Pro** has two sliders (Easy Keyframes) for the influence in and out, which are the two numbers of an A/B ease. Influence alone cannot make a curve that starts or ends at speed, such as the entrance `0.16, 1, 0.3, 1`, or an overshoot. Use Flow or `apply_curve.jsx` for those.
+
+The `ae-motion-tools` skill has the named Workbench curves, the other Motion Tools Pro buttons, and a script for loops, bounce, sequencing and nulls.
 
 ## Check it
 
