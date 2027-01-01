@@ -28,19 +28,25 @@
       return `.results .hits{max-height:none!important;height:${res.clientHeight}px!important;overflow:hidden!important}` +
         (top ? `.results .hits::before{content:"";display:block;margin-top:-${top}px}` : '');
     } });
+  // a hyphen is the same as a space, so "code review" finds mp-code-review; the length stays, so a match can be marked.
+  // The descriptions are also searched without accents (đ is d): "hoa don" and "hoá đơn" find "hóa đơn".
+  const spaced = s => s.toLowerCase().replace(/[-_]/g, ' ');
+  const plain = s => spaced(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  const descs = nodes.map(n => { const d = `${n[2] || ''}\n${n[3] || ''}`.toLowerCase(); return [d, plain(d)]; });
   function findHits(v) {
-    v = v.trim().toLowerCase();
+    const typed = v.trim().toLowerCase(), bare = plain(typed);
+    v = spaced(typed);
     if (!v) { hitTotal = 0; return []; }
     const out = [];
     for (let k = 0; k < GN; k++) {
-      const at = glabel(k).toLowerCase().indexOf(v);
+      const at = spaced(glabel(k)).indexOf(v);
       if (gSize[k] && at >= 0) out.push({ g: k, rank: at ? 3 : 1, at, name: glabel(k) });
     }
     for (let i = 0; i < N; i++) {
-      const n = nm(i), at = n.toLowerCase().indexOf(v);
+      const n = nm(i), at = spaced(n).indexOf(v);
       if (at >= 0) out.push({ i, rank: n.length === v.length ? 0 : at ? 2 : 1, at, name: n });
-      else if (v.length > 2 && ((nodes[i][2] || '').toLowerCase().includes(v) || (nodes[i][3] || '').toLowerCase().includes(v))) {
-        out.push({ i, rank: 4, at: -1, name: n });
+      else if (v.length > 2 && descs[i][1].includes(bare)) { // the words just as typed come first
+        out.push({ i, rank: descs[i][0].includes(typed) ? 4 : 5, at: -1, name: n });
       }
     }
     out.sort((a, b) => a.rank - b.rank || (b.g !== undefined) - (a.g !== undefined) || a.name.length - b.name.length || a.name.localeCompare(b.name));
