@@ -43,7 +43,7 @@ Chọn loại tên cũng là chọn mức được bảo hộ ([USPTO](https://w
 2. Bỏ tên mô tả, tên chung, tên dựa vào địa danh hoặc chữ "Việt" (xem bên dưới).
 3. Bỏ hết dấu rồi đọc lại bằng tiếng Việt và tiếng Anh.
 4. Mỗi thị trường nhờ năm người đọc to, và năm người khác nghe rồi viết lại.
-5. Hỏi người bản xứ về nghĩa xấu và tiếng lóng. Tra cả nghĩa viết tắt, tên tổ chức và phong trào chính trị; tên ghép từ chữ đầu hay dính nhất.
+5. Hỏi người bản xứ về nghĩa xấu và tiếng lóng: 10 người ở nước bán chính, câu hỏi và ngưỡng dừng ở `van-hoa-thi-truong.md`. Tra cả nghĩa viết tắt, tên tổ chức và phong trào chính trị; tên ghép từ chữ đầu hay dính nhất.
 6. Tra tên giống hệt và tên đọc gần giống trên kho nhãn hiệu, Google, các sàn và **danh sách công ty cùng ngành trong nước**. Một hãng cùng ngành có tên gần giống là bỏ ngay, dù chưa thấy họ đăng ký. Ví dụ: "Nafo" cho công ty nông sản vừa trùng tên một phong trào chính trị, vừa gần với Nafoods.
 7. Kiểm tra tên miền và tên tài khoản. Còn trống **không** có nghĩa là dùng được.
 8. Giữ ba tên, nhờ đại diện tra cứu chuyên nghiệp.
@@ -69,17 +69,22 @@ Chọn loại tên cũng là chọn mức được bảo hộ ([USPTO](https://w
 | Nhật | nộp trước (kiến thức chung, chưa đối chiếu luật gốc) | nộp trước khi chào hàng |
 | Trung Quốc | nộp trước ([Luật mới, Điều 35](https://www.cnipa.gov.cn/art/2026/6/26/art_3686_206940.html), hiệu lực 1/1/2027) | nộp trước hội chợ, gửi mẫu và đàm phán |
 
+Thái Lan: trong các đơn trùng hoặc gần giống, người nộp trước được ưu tiên; người đã dùng trung thực từ trước có ngoại lệ ([Luật Nhãn hiệu, mục 20 và 27](https://www.wipo.int/wipolex/en/text/129768), bản dịch cũ, chưa đối chiếu bản sửa đổi). Nước không có ở đây: hỏi đại diện, và cứ coi như ai nộp trước thì thắng.
+
+**Khi gấp (hội chợ sau vài tháng):** đừng chờ nhãn Việt Nam được cấp. Nộp đơn Việt Nam, rồi nộp thẳng ở nước có hội chợ trong vòng **6 tháng** và xin hưởng quyền ưu tiên: đơn sau được tính theo ngày của đơn đầu ([Công ước Paris, Điều 4](https://www.wipo.int/wipolex/en/text/288514)). Mẫu nhãn ở hai đơn phải giống hệt nhau.
+
 ## Dấu hiệu khó đăng ký ở Việt Nam
 
 Theo Luật SHTT Điều 73, 74 (bản hợp nhất 2026) và [thông tư hướng dẫn](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/06-vbhn-bkhcn.signed.pdf):
 
 - **Chữ "Việt", "Việt Nam", "Viet", "Vietnam", "Viet Nam":** từ 1/4/2026 bị coi là dấu hiệu chỉ nguồn gốc quốc gia, không có khả năng phân biệt, trừ khi đã được thừa nhận rộng rãi như một nhãn hiệu, hoặc nằm trong nhãn hiệu tập thể hay chứng nhận có khả năng phân biệt. Hãy đánh giá tên như thể chữ đó không có. Chưa rõ cách xử lý khi "Viet" nằm lọt trong một từ tự tạo: hỏi đại diện.
 - Địa danh, kể cả vùng đặc sản.
+- Tên giống cây trồng đang được bảo hộ (như ST25 cho gạo), khi dùng cho giống đó hoặc sản phẩm thu hoạch từ nó (Điều 74). Mỹ cũng coi tên giống là tên chung ([TMEP 1202.12](https://www.bitlaw.com/source/tmep/1202-12.html)). Đặt một tên riêng đứng trước tên giống.
 - Từ chỉ nguyên liệu, chất lượng, cách làm, công dụng; tên chung của hàng hóa bằng bất kỳ ngôn ngữ nào; loại hình công ty.
 - Hình đơn giản, chữ số, chữ cái, kiểu bao bì thông thường. Hình chỉ vẽ lại sản phẩm cũng yếu.
 - Dấu hiệu gây hiểu sai về nguồn gốc, chất lượng, công dụng.
 
-Công ty đang có chữ "Việt" trong tên không cần đổi vội: tên công ty vẫn dùng được, nhưng nên có thêm phần tên hoặc biểu tượng riêng để bảo hộ.
+Công ty đang có chữ "Việt", địa danh hoặc tên loại hàng trong tên không cần đổi vội: tên công ty vẫn dùng được, nhưng nên có thêm phần tên hoặc biểu tượng riêng để bảo hộ.
 
 ## Nhóm Nice
 
@@ -120,6 +125,7 @@ Công ty đang có chữ "Việt" trong tên không cần đổi vội: tên cô
 Một đơn quốc tế cho nhiều nước, dựa trên đơn hoặc văn bằng ở Việt Nam.
 
 - **Phụ thuộc 5 năm:** nhãn gốc ở Việt Nam đổ thì đăng ký quốc tế đổ theo. Nên dựa trên nhãn đã được cấp và đang dùng.
+- Cần có mặt ở một nước trong vài tháng thì nộp thẳng nhanh hơn; xem "Khi gấp".
 - Phí cơ bản 653 franc Thụy Sĩ cho bản đen trắng, 903 nếu có màu, cộng phí từng nước ([biểu phí 11/2026](https://www.wipo.int/edocs/pubdocs/en/wipo-pub-207-2026-en-protocol-relating-to-the-madrid-agreement-concerning-the-international-registration-of-marks-regulations-administrative-instructions-schedule-of-fees.pdf)).
 
 ## Trung Quốc
@@ -130,7 +136,8 @@ Một công ty ở Quảng Châu từng đăng ký "BUON MA THUOT" tại đây n
 2. Hợp đồng phân phối cấm bên kia đăng ký nhãn hiệu, bản dịch, tên miền và gian hàng mang tên bạn.
 3. Giữ email, hóa đơn, ảnh hội chợ làm bằng chứng.
 4. Theo dõi hằng tháng: thời hạn phản đối chỉ còn **hai tháng** (Điều 36).
-5. Đã bị chiếm: hỏi luật sư địa phương về phản đối, vô hiệu, hoặc hủy vì ba năm không dùng.
+5. Từ 1/1/2027, tên nước ngoài và địa danh nước ngoài nhiều người biết không được **dùng hoặc** đăng ký làm nhãn hiệu, trừ khi nước đó đồng ý hoặc từ có nghĩa khác (Điều 15, 16). Tên có chữ "Vietnam", "Việt" (越南) hoặc tên vùng: **nói với người dùng ngay đầu câu trả lời**, và hỏi đại diện trước khi in. Kiểm luôn địa danh viết bằng chữ Hán: "Tây Ninh" thành 西宁, trùng tên thủ phủ tỉnh Thanh Hải của Trung Quốc, mà tên đơn vị từ cấp huyện trở lên cũng bị cấm.
+6. Đã bị chiếm: hỏi luật sư địa phương về phản đối, vô hiệu, hoặc hủy vì ba năm không dùng.
 
 ## Ai sở hữu logo
 

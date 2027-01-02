@@ -22,7 +22,7 @@ Bao bì phải nói được ngay, từ xa, giữa hàng trăm sản phẩm khá
 
 Không có mẫu thật thì dựng ảnh ghép và nói rõ đó chỉ là mô phỏng.
 
-**Xúc giác và sau khi mua.** Giấy, độ nhám, dập nổi, cách mở đều là một phần của thương hiệu. Mục tiêu tốt: bao bì khách không nỡ vứt. Cảm giác khi nhìn phải khớp với mùi vị hoặc trải nghiệm khi dùng.
+**Xúc giác và sau khi mua.** Giấy, độ nhám, dập nổi, cách mở đều là một phần của thương hiệu. Mục tiêu tốt: bao bì khách không nỡ vứt. Cảm giác khi nhìn nên khớp với vị thật, vì bao bì tạo kỳ vọng trước khi ăn; đừng hứa rằng nó làm món ngon hơn (`hinh-anh-va-am-thanh.md`).
 
 ## Một dòng nhiều sản phẩm
 
@@ -43,14 +43,14 @@ Phân biệt hai cách dùng nguồn gốc:
 
 Cách đi sâu hơn: tìm trong đời thường (biển hiệu vẽ tay, bao gạo, nhãn cũ, gạch bông, hóa đơn giấy) thay vì trong biểu tượng du lịch. Nếu pha hai nền văn hóa, tránh dấu hiệu dễ đoán nhất của cả hai. Dùng thợ thật khi mượn một nghề truyền thống.
 
-Tiếng Việt trong tên thương hiệu hoặc khẩu hiệu là cách tạo bản sắc tốt trên hàng xuất khẩu. Chữ tiếng Việt ở chỗ khác thì phải kiểm tra từng nước: ở Mỹ, in to tên món bằng tiếng Việt có thể buộc cả nhãn phải song ngữ. Xem `nhan-xuat-khau.md`.
+Tiếng Việt trong tên thương hiệu hoặc khẩu hiệu là cách tạo bản sắc tốt trên hàng xuất khẩu *(khuyên)*. Chữ tiếng Việt ở chỗ khác thì phải kiểm tra từng nước: ở Mỹ, in to tên món bằng tiếng Việt có thể buộc cả nhãn phải song ngữ. Xem `nhan-xuat-khau.md`.
 
 ## Hàng xuất khẩu
 
 Đọc `nhan-xuat-khau.md` trước khi dựng mặt bao bì đầu tiên: cỡ chữ bắt buộc, chỗ cho dị ứng, khối lượng, mã vạch và biểu tượng cảnh báo quyết định phần diện tích còn lại cho thương hiệu. Đọc `in-an.md` trước khi xuất file.
 
 - Tách file: lớp thương hiệu dùng chung, lớp chữ thay theo nước.
-- Kiểm tra tên bằng ngôn ngữ của thị trường theo `ten-va-nhan-hieu.md`.
+- Kiểm tra tên bằng ngôn ngữ của thị trường theo `ten-va-nhan-hieu.md`; cờ, bản đồ, hình tôn giáo, màu và bài thử với người bản xứ theo `van-hoa-thi-truong.md`.
 
 ## Công ty phân phối và xuất khẩu (B2B)
 
@@ -60,6 +60,6 @@ Chọn cấu trúc thương hiệu trước, theo mục đầu của `ten-va-nha
 
 Người mua B2B sợ nhất là giao trễ, sai hàng và khó liên lạc. Nhận diện nên làm cho sự chính xác *nhìn thấy được*: báo giá, packing list và hóa đơn gọn, cùng một khuôn; mã hàng nhất quán; một tên người liên hệ thật.
 
-Điểm chạm theo thứ tự nên làm: chữ ký email, báo giá và hóa đơn, hồ sơ năng lực, catalogue, thùng hàng và tem, gian hội chợ, website, xe và đồng phục.
+Điểm chạm theo thứ tự nên làm: email tên miền riêng và chữ ký, một trang web có tên pháp lý, báo giá và hóa đơn, spec sheet, hồ sơ công ty, catalogue, thùng hàng và tem, gian hội chợ, xe và đồng phục. Cách làm từng thứ, quy tắc cho nhà phân phối và nhãn riêng nằm trong `b2b-xuat-khau.md`.
 
 Trong ngành nhiều hình ồn ào, một bộ nhận diện tiết chế và chính xác thường tạo cảm giác cao cấp hơn.

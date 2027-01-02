@@ -15,7 +15,9 @@ Hỏi **trước mọi việc khác** với thịt, gia cầm, trứng, sữa, t
 | Thủy sản khác | theo FDA, hỏi nhà nhập khẩu | hỏi nhà nhập khẩu | được; nhuyễn thể hai mảnh chỉ loại đông lạnh hoặc chế biến |
 | Mật ong | hỏi nhà nhập khẩu | hỏi nhà nhập khẩu | được |
 
+- **Nước không có trong bảng** (Nhật, Hàn, Úc, Đông Nam Á...): ghi "chưa tra", và hỏi nhà nhập khẩu hoặc cơ quan quản lý ở Việt Nam trước khi làm nhãn.
 - **Gặp ô "không":** nói ngay ở đầu câu trả lời, trước phần thiết kế. Đưa lối đi khác: bán trong nước hoặc nước khác, làm tại nhà máy đủ điều kiện ở nước được phép (khi đó không ghi "Product of Vietnam"), hoặc chọn món không có thịt. Vẫn có thể làm tên và ý tưởng, nhưng ghi rõ nhãn Mỹ là bản nháp có điều kiện.
+- **Trung Quốc, mọi món ăn:** nhà máy ở nước ngoài phải đăng ký với hải quan Trung Quốc, và bao bì phải in mã đăng ký ([Lệnh 280, từ 1/6/2026, Điều 14, bản dịch không chính thức](https://www.livsmedelsverket.se/4aab4f/globalassets/foretag-regler-kontroll/export-import-handel/export/kina/inoff-dekret-280-202510.pdf); [Hồng Kông tóm tắt](https://www.cfs.gov.hk/english/export/export_fem/decree_no_280.html)). Một số nhóm hàng cần cơ quan nhà nước giới thiệu. Hỏi nhà máy đã có mã chưa **trước khi vẽ**; chưa có thì báo ngay đầu câu trả lời.
 - **Mì, gia vị có bột thịt:** lượng rất nhỏ (dưới khoảng 2% thịt gia cầm chín ở Mỹ) có quy định riêng, nhưng nguồn thịt vẫn phải hợp lệ. Hỏi nhà nhập khẩu trước khi vẽ hình con gà lên gói.
 - **Thịt, gia cầm và cá da trơn ở Mỹ thuộc USDA FSIS, không phải FDA.** Phần "Mỹ" bên dưới viết cho hàng FDA. Hàng FSIS cần dấu kiểm tra, số nhà máy trên nhãn, và nhãn phải được duyệt trước khi dùng, trừ loại được duyệt chung ([9 CFR 412.1](https://www.law.cornell.edu/cfr/text/9/412.1)).
 
@@ -83,10 +85,13 @@ Cho thực phẩm thuộc FDA. Thịt, gia cầm, cá da trơn: xem mục đầu
 |---|---|
 | Canada | Tiếng Anh **và** tiếng Pháp. Biểu tượng "High in" bắt buộc từ 1/1/2026 khi béo bão hòa, đường hoặc natri từ 15% mức ngày (10% nếu khẩu phần chuẩn từ 30 g trở xuống, 30% với món chính). Nằm ở nửa trên của mặt cao, nửa phải của mặt rộng; hình và cỡ cố định, không được vẽ lại ([hướng dẫn](https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html)). Kiểm tra trước với nước mắm, mì, snack, cà phê sữa |
 | Trung Quốc, từ 16/3/2027 | Ô ngày tháng riêng, chữ cao 3 mm (2 mm nếu mặt lớn nhất dưới 35 cm²). Bắt buộc ghi chất dị ứng. Không dùng "không thêm", "không sử dụng" ([GB 7718-2025](https://scjgj.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/ywgz/202605/P020260507404214105782.pdf)) |
+| Malaysia | Hàng nhập: tiếng Mã Lai hoặc tiếng Anh; tên, địa chỉ nhà nhập khẩu ở Malaysia; nước xuất xứ ([bản tóm tắt của Baker McKenzie](https://resourcehub.bakermckenzie.com/en/resources/asia-pacific-food-law-guide/asia-pacific/malaysia/topics/food-product-and-safety-regulation); chưa đọc luật gốc). Halal: `van-hoa-thi-truong.md` |
+| Đức (thêm vào luật EU) | Tiếng Đức. Luật bao bì đổi từ 12/8/2026: bên đầu tiên đưa hàng vào chuỗi cung ứng ở Đức, thường là nhà nhập khẩu, phải đăng ký với LUCID và khai **tên thương hiệu của bạn** ([LUCID](https://www.verpackungsregister.org/en/registration/brand-names)). Nhờ họ xác nhận trước chuyến đầu. Bán thẳng cho người Đức qua mạng thì bạn tự đăng ký và phải có đại diện được ủy quyền ở Đức ([hướng dẫn](https://www.verpackungsregister.org/en/registration)). Hàng làm nhãn riêng: hỏi lại, vì chủ nhãn có thể là bên phải đăng ký |
+| Thái Lan | Chưa tra. Hỏi nhà nhập khẩu về nhãn tiếng Thái và số đăng ký thực phẩm trước khi vẽ |
 | Nhật | Tiếng Nhật, địa chỉ nhà nhập khẩu, nước xuất xứ. Hạt điều vừa vào nhóm dị ứng bắt buộc |
 | Hàn Quốc | Tiếng Hàn là chính. Hàng đặt làm nhãn riêng: chữ nước ngoài không lớn hơn tiếng Hàn |
 | Úc, New Zealand | Dị ứng in đậm trong thành phần **và** thêm dòng "Contains" riêng. Úc đòi ghi xuất xứ |
-| Indonesia | Chứng nhận halal được nước này công nhận, hoặc ghi rõ hàng không halal |
+| Indonesia | Chứng nhận halal được nước này công nhận, hoặc nhãn "không halal" theo mẫu bắt buộc, không tự vẽ. Tên và hình cũng bị xét: `van-hoa-thi-truong.md` |
 
 ## Lời hứa và dấu chứng nhận
 
@@ -98,6 +103,8 @@ Cho thực phẩm thuộc FDA. Thịt, gia cầm, cá da trơn: xem mục đầu
 | "Natural" ở Mỹ | không có định nghĩa chính thức | tránh làm tiêu đề |
 | "FDA approved", logo FDA | | **không in**: FDA không duyệt thực phẩm, số đăng ký cơ sở không phải là phê duyệt |
 | Chỉ dẫn địa lý | quyền sử dụng tên | |
+| BRCGS và chứng nhận cơ sở khác | giấy của nhà máy, phạm vi, hạn | không in lên gói bán lẻ; xem `b2b-xuat-khau.md` |
+| "Nhất", "số một", so với hàng khác | tài liệu theo luật từng nước | xem Cổng từ cấm trong `dinh-vi-thong-diep.md` |
 
 ## Mã vạch
 
@@ -122,5 +129,5 @@ Nêu với người dùng khi đụng tới:
 
 - Nghị định 37/2026 đọc trên trang luật không chính thức. Nghị định 384/2026 mới đọc bản tóm tắt.
 - Luật an toàn thực phẩm Việt Nam đang thay đổi; kiểm tra trước khi in số công bố.
-- Hàn Quốc có thông báo mới năm 2026 chưa đọc. Halal Malaysia chưa tìm hiểu.
+- Hàn Quốc có thông báo mới năm 2026 chưa đọc. Nhãn Thái Lan chưa tra; Malaysia mới đọc bản tóm tắt.
 - Các dòng Nhật, Hàn, Úc, Indonesia mới qua một lượt đọc, chưa kiểm tra chéo.

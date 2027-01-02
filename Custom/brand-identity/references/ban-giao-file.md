@@ -39,9 +39,11 @@ Favicon phải nhìn rõ trên cả thẻ trình duyệt sáng và tối ngay �
 | [Trang Facebook](https://www.facebook.com/help/125379114252045) | avatar 320×320, bìa 851×315 | avatar bị cắt tròn và che góc trái ảnh bìa |
 | [Trang LinkedIn](https://www.linkedin.com/help/linkedin/answer/a563309) | logo 400×400, bìa 1512×256 | logo nền trong được đặt lên nền trắng, nên logo trắng biến mất |
 | [YouTube](https://support.google.com/youtube/answer/10456525) | bìa từ 2048×1152, chữ và logo nằm trong 1235×338 ở giữa | TV hiện cả ảnh, điện thoại chỉ hiện phần giữa |
-| [Ảnh chính Amazon Mỹ](https://sellercentral.amazon.com/help/hub/reference/external/G1881) | nền trắng tuyệt đối, hàng chiếm khoảng 85% khung, nên từ 1000 px | sai quy định có thể bị ẩn khỏi tìm kiếm |
+| [Ảnh chính Amazon Mỹ](https://sellercentral.amazon.com/help/hub/reference/external/G1881) | nền trắng tuyệt đối, hàng chiếm khoảng 85% khung, nên từ 1000 px | sai quy định có thể bị ẩn khỏi tìm kiếm; không đưa hộp đựng vào trừ khi nó là phần quan trọng của hàng (hàng đóng gói: xem quy định riêng của ngành); người do AI tạo phải gắn thẻ |
 | [Shopee Mall Singapore](https://seller.shopee.sg/edu/article/34) | từ 500×500, hàng từ 60%, logo góc trên trái tối đa 10% | cho logo trên ảnh, ngược với Amazon |
 | [Alibaba.com](https://supplier.alibaba.com/trade/domestic/PX002DRDT.htm) | từ 1000×1000, nền trắng, tránh viền và dấu chìm | là lời khuyên, không phải quy định |
+
+Muốn vào Amazon Brand Registry thì tên phải in thẳng lên bao bì, tem dán không được tính (`b2b-xuat-khau.md`).
 
 Vì các sàn trái ngược nhau, chụp một bộ ảnh gốc sạch rồi xuất riêng cho từng sàn. Chưa tìm được quy định chính thức của Shopee Việt Nam: xem trong Kênh Người Bán.
 

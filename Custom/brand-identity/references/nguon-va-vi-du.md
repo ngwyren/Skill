@@ -2,7 +2,7 @@
 
 Tóm tắt bằng lời riêng từ các bài trên The Brand Identity (TBI) và phần công khai của Brand Archive, xem tháng 1/2027. Đây là một phần chọn lọc: 28 bài TBI, 5 nhóm và 5 trang thương hiệu trên Brand Archive. Một số bài dài chỉ đọc phần đầu. Kết quả kinh doanh nêu trong bài là lời của studio hoặc khách hàng, chưa được kiểm chứng độc lập.
 
-Các file về nhãn hiệu, nhãn xuất khẩu, in ấn, bàn giao file, tài sản nhận diện và triển khai dẫn nguồn ngay tại chỗ (luật, tiêu chuẩn, tài liệu nền tảng, nghiên cứu), không lặp lại ở đây.
+Các file khác dẫn nguồn ngay tại chỗ (luật, tiêu chuẩn, tài liệu nền tảng, nghiên cứu), không lặp lại ở đây.
 
 Điều khoản của TBI cấm dùng script lấy dữ liệu hàng loạt. Khi cần học thêm, mở từng bài như độc giả và ghi lại bằng lời riêng.
 
@@ -55,6 +55,28 @@ Các file về nhãn hiệu, nhãn xuất khẩu, in ấn, bàn giao file, tài 
 
 **Chọn và làm việc với studio**
 - [Góc nhìn khách hàng](https://the-brandidentity.com/insight/what-do-brands-look-for-in-a-design-studio-we-asked-three-clients-for-their-side-of-the-story): viết brief trước khi liên hệ; hỏi nhà in về studio đó.
+
+## Brand guide thật, công khai
+
+Xem ngày 2/1/2027, phần lớn đọc bằng chữ nên quy tắc chỉ nằm trong hình có thể bị sót. Danh bạ tìm guide: [brandguidelines.net](https://www.brandguidelines.net/). Điều khoản của trang đó cấm thu thập dữ liệu hàng loạt, nên chỉ mở vài trang như độc giả rồi đọc guide ở trang của chính hãng.
+
+| Muốn học | Mở guide này |
+|---|---|
+| Bộ gọn mà đủ, có mẫu Word, PowerPoint | [Norsk helsenett](https://brandpad.io/norsk-helsenett/) (tiếng Na Uy) |
+| Nối ý tưởng với từng bộ phận; bảng chọn bản logo; cỡ logo theo phân số | [Instacart](https://heyitsinstacart.com/) |
+| Một hình lõi dùng làm thước đo, khung, chuyển động | [GOV.UK](https://brand.design-system.service.gov.uk/introduction/) |
+| Giọng ba cột, ghép logo đối tác | [Red Hat](https://www.redhat.com/en/about/brand/standards) |
+| Giọng bằng bảng thay từ và cặp viết lại; lề theo phần trăm | [Klarna](https://brand.klarna.com/) |
+| Một giọng cho hai nhóm người nghe | [Mozilla](https://brand.mozilla.com/) |
+| Cỡ chữ theo khoảng cách nhìn, chuyển động, icon | [IBM](https://www.ibm.com/design/language/) |
+| Chia tỉ lệ loại ảnh, font thay thế theo phần mềm | [Herman Miller](https://brandstandards.hermanmiller.com/) |
+| Quy tắc cho đối tác ngoài | [Channel 4](https://mediaassets.channel4.com/guidelines/guide/34286b7b-ea25-404d-a43b-e912fc85b0e0), [Spotify](https://developer.spotify.com/documentation/design) |
+| Kiến trúc tên và đồng thương hiệu; "năm điều cần biết" | [Mastercard Foundation](https://mastercardfdn.org/en/mastercard-foundation-brand-guidelines/) |
+| Mã in riêng cho giấy bóng và không tráng | [eBay](https://playbook.ebay.com/) |
+| Số, đơn vị, tiền tệ, dấu câu | [EDP 2018](https://www.edp.com/sites/default/files/document/2025-04/manual_de_identidade_edp_2018_en_0.pdf) |
+| Bản viết cho AI | [Vercel](https://vercel.com/design.md), [Perplexity](https://www.perplexity.ai/hub/brand) |
+
+Không mở được lúc xem: Starbucks, Duolingo, Olympic, Visit Dubai, Canva, Audi, monday.com, Miro. Wise khóa phần chi tiết.
 
 ## Chỗ các studio bất đồng
 

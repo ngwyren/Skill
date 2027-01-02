@@ -61,7 +61,8 @@ Chữ xuất hiện ở mọi nơi, kể cả chỗ không có logo, nên thư�
 - Viết định hướng ảnh bằng ánh sáng, khoảng cách, bối cảnh và điều cấm. "Ảnh đẹp, tự nhiên" không phải là định hướng.
 - Giữ một bảng ảnh "không giống thế này" gồm ảnh của đối thủ.
 - Ảnh hậu trường thật (xưởng, dây chuyền, người làm) tạo niềm tin nhanh hơn ảnh dàn dựng.
-- Không dùng ảnh AI cho thứ khách sẽ nhận được thật: sản phẩm, nhà xưởng, nhân viên, vùng nguyên liệu.
+- Không dùng ảnh AI cho thứ khách sẽ nhận được thật: sản phẩm, nhà xưởng, nhân viên, vùng nguyên liệu. Ở EU, ảnh AI của sản phẩm trên bao bì còn có thể phải dán nhãn. Sản phẩm chụp thật trên nền AI thì được.
+- Mẫu brief, danh sách cảnh một ngày, luật dán nhãn AI: `hinh-anh-va-am-thanh.md`.
 
 ## Chất liệu
 
@@ -73,13 +74,14 @@ Khi có quá nhiều hướng hình ảnh, hãy định nghĩa 2 hoặc 3 chất
 - Chuyển động phải nói cùng ý tưởng lõi. Ghi tính cách của nó: nhanh hay chậm, dừng gọn hay nảy, và kiểu chuyển động bị cấm.
 - Không phải thứ gì cũng cần động.
 - Thương hiệu nhỏ chỉ cần ba mẫu: logo mở, chữ tiêu đề vào, màn hình kết.
+- Thời lượng, đường cong, giới hạn chớp sáng, nhạc được phép dùng: `hinh-anh-va-am-thanh.md`.
 
 ## Giọng văn
 
 - Viết chữ và hình cùng lúc, vì cái này chữa cho cái kia. Dùng nội dung thật, không dùng chữ giả.
 - Hình càng ồn thì chữ càng nên gọn, và ngược lại.
 - Ghi giọng văn bằng cặp câu "viết thế này / không viết thế này", không chỉ bằng tính từ.
-- Cần hồ sơ giọng văn chi tiết thì dùng skill `brand-voice`.
+- Mẫu giọng ba cột, xưng hô theo kênh, giữ một giọng cho tiếng Việt và tiếng Anh: `dinh-vi-thong-diep.md`. Cần rút giọng từ nhiều bài viết có sẵn thì dùng skill `brand-voice`.
 
 ## Mức âm lượng
 
