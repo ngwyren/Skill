@@ -156,6 +156,7 @@
 
   /* search: skills by name or by words in their description, and groups */
   .search { right: 68px; top: 20px; width: 272px; } /* the theme switch sits to its right, at the corner */
+  .search:has(> .results:not([hidden])) { z-index: 3; } /* an open list lies over the card, which comes later in the page */
   .field { position: relative; display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px 0 12px; /* the icon centred in the round end */ border-radius: 999px;
     border: 1px solid transparent; color: var(--ink-2); cursor: text; } /* glass, like the sessions panel */
   /* focused, its rim darkens: an ink ring fades in as the bright one fades out */
