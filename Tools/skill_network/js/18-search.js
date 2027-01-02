@@ -79,8 +79,12 @@
       if (h.i !== undefined && RUN[h.i]) { li.classList.add(RUN[h.i] >= 1 ? 'on' : 'kept'); setRun(li, TINT[h.i]); }
       li.title = h.name;
       li.append(name, el('span', 'g', h.g !== undefined ? `Nhóm · ${GCOUNT[h.g]}` : glabel(gp(h.i)) + (h.at < 0 && !h.named ? ' · mô tả' : '')));
-      li.addEventListener('pointerdown', e => { e.preventDefault(); pickHit(n); });
-      li.addEventListener('pointermove', () => { if (hitAt !== n) { hitAt = n; markHit(); } });
+      // a mouse picks as it goes down; a finger may be about to scroll the list, so it picks as it lifts, with the search still focused
+      let finger = false;
+      li.addEventListener('pointerdown', e => { finger = e.pointerType === 'touch'; if (!finger) { e.preventDefault(); pickHit(n); } });
+      li.addEventListener('mousedown', e => e.preventDefault());
+      li.addEventListener('click', () => { if (finger) pickHit(n); });
+      li.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && hitAt !== n) { hitAt = n; markHit(); } });
       res.append(li);
     });
     const note = !hits.length ? 'Không thấy skill hay nhóm nào. Thử từ ngắn hơn.'
@@ -117,6 +121,13 @@
   q.addEventListener('input', () => { hits = findHits(q.value); hitAt = hits.length ? 0 : -1; showHits(); });
   q.addEventListener('focus', () => { if (q.value.trim()) { hits = findHits(q.value); showHits(); } });
   q.addEventListener('blur', () => showResults(false));
+  // a phone's keyboard leaves less of the page to see, and Safari's address bar floating on it takes the taps just above
+  // its edge too: the list ends short of that, and the rest of it scrolls
+  const vv = window.visualViewport;
+  if (TOUCH && vv) vv.addEventListener('resize', () => {
+    const room = vv.offsetTop + vv.height * vv.scale - q.closest('.field').getBoundingClientRect().bottom - 40;
+    resPane.style.setProperty('--room', Math.max(96, Math.round(room)) + 'px');
+  });
   q.addEventListener('keydown', e => {
     if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && hits.length) {
       e.preventDefault(); hitAt = (hitAt + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length; markHit();
