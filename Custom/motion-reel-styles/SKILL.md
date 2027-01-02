@@ -1,11 +1,11 @@
 ---
 name: motion-reel-styles
-description: Motion style packs for showreels, year recaps, product launches and brand videos, measured from three reference reels - Wrapped (dark data, dither, decoding type), ElevenLabs (minimal off-white, small type, shapes that morph into the next scene) and Island (premium green and cream, depth blur, soft 3D cards). Use whenever someone names one of these looks ("style Island", "kiểu ElevenLabs", "giống Wrapped"), or wants a motion graphics video, reel, recap, promo or title sequence that feels smooth, premium or fast-cut and has given no other reference, even if they only say "make it look like those reels" or "làm video motion đẹp".
+description: Motion style packs for showreels, recaps, launches, brand videos and kinetic type, measured from real work - Wrapped (dark data, dither, decoding type), ElevenLabs (minimal off-white, morphing shapes), Island (premium green and cream, soft 3D cards), Hectre (one real object carries the film) and Type & Stroke (moving words, hand-drawn lines, outlines that swallow the screen, after Buff Motion and OVO), plus a CRT finish and a ready After Effects type template. Use whenever someone names one of these looks ("style Island", "kiểu Buff Motion", "giống Wrapped", "kiểu quả táo", "hiệu ứng CRT"), wants type or lines animated ("chữ chạy", "nét vẽ", "stroke"), or wants a motion graphics video, reel, promo, product film or title sequence that feels smooth, premium or fast-cut and gives no other reference, even if they only say "làm video motion đẹp". Also use when the user sends a video, reel or studio link to learn from ("học", "phân tích clip", "learn this") or wants a clip turned into a skill or template.
 ---
 
 # Motion reel styles
 
-Three looks, one shared way of cutting. This skill decides how the video moves, its pace, colours and scene order. Build it with whichever tool skill fits: `hyperframes`, `remotion-best-practices`, the `gsap-*` skills, or After Effects with `motion-curves`.
+Five looks, one finish, one shared way of cutting. This skill decides how the video moves, its pace, colours and scene order. Build it with whichever tool skill fits: `hyperframes`, `remotion-best-practices`, the `gsap-*` skills, or After Effects with `motion-curves`.
 
 ## 1. Pick one pack
 
@@ -14,12 +14,18 @@ Three looks, one shared way of cutting. This skill decides how the video moves, 
 | A recap or portfolio of many projects, bold character, tech or sport | **Wrapped** | `references/wrapped-data-dither.md` |
 | A launch, a vertical ad, one product that must be understood at once | **ElevenLabs** | `references/elevenlabs-minimal-morph.md` |
 | Under 30 seconds, premium brand, many kinds of work | **Island** | `references/island-soft-brand.md` |
+| A product or app that is about one real thing (a fruit, a shoe, a parcel) and turns it into an answer or a number | **Hectre** | `references/hectre-hero-object.md` |
+| Words are the picture: a manifesto, hiring post, slogan, studio reel; or lines that draw themselves | **Type & Stroke** | `references/type-and-stroke.md`, template `assets/templates/kinetic-type.jsx` |
 
-Say in one line which pack you chose and why. Read only that file, and keep to it: each pack gets its identity from a narrow palette and a few repeated moves, so mixing two packs loses both.
+A dark scene with numbers or interface that looks flat can also get the **CRT finish**: `references/crt-finish.md`. It is a layer of effects on top of a pack, not a pack.
+
+Say in one line which pack you chose and why. Read only that file, and keep to it: each pack gets its identity from a narrow palette and a few repeated moves, so mixing two packs loses both. The exception is **Type & Stroke**: its tables of type and stroke moves may be used inside any pack, one or two moves at a time, in that pack's colours.
 
 Use the person's own brand colours and font when they have them. The pack then supplies the roles (background, text, one accent), the pace and the moves.
 
-## 2. The rules all three share
+**A new clip to learn?** Follow `references/learn-a-clip.md`: study it with `scripts/clip_probe.js`, distil it, and package it as a pack, a finish or a template. The packs here grew that way.
+
+## 2. The rules the packs share
 
 These matter more than any single effect. They are what makes the reference reels feel like one continuous move.
 
@@ -93,4 +99,8 @@ Measured on 2027-01-01 from the public posts by sampling frames in the browser: 
 
 Sound was measured on 2027-01-02 by recording each post as it played in the browser. The clock was checked with a flash-and-beep clip and its constant 20 ms error removed. Tempo and the match between cuts and beats are computed, and compared with the same cuts shifted at random. Nobody listened, so what instruments or voices are used is not known. Levels are relative to each other, not broadcast loudness.
 
-The Beat rules and rule 10 were also tried on a 15-second piece in the Wrapped pack at 160 BPM. The Island and ElevenLabs packs have not been built yet.
+The Beat rules and rule 10 were also tried on a 15-second piece in the Wrapped pack at 160 BPM. Island was built as a 28-second showreel in After Effects on 2027-01-02. ElevenLabs and Hectre have not been built yet, and the CRT finish has only been read from its tutorial.
+
+Type & Stroke was added on 2027-01-02 and built as a 24-second film in After Effects; its stroke numbers come from the keyframes in the studio's own site files.
+
+Hectre and the CRT finish were studied on 2027-01-02 the same way: the whole film every 0.25 s, its transitions every 0.04-0.1 s, settings read from enlarged frames. The first four packs agree on rules 1 to 9 except that Hectre's text beats are shorter.
